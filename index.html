@@ -12,116 +12,134 @@
 <meta name="apple-mobile-web-app-status-bar-style" content="default">
 <title>Controle de Afiação</title>
 <style>
-:root{--bg:#f3f6f8;--card:#fff;--ink:#172b3a;--muted:#61717d;--line:#dce4e9;--accent:#176b87;--danger:#b42318;--ok:#137547}
-*{box-sizing:border-box}body{margin:0;background:var(--bg);color:var(--ink);font:19px system-ui,-apple-system,Segoe UI,sans-serif}
-header{background:#172b3a;color:#fff;padding:20px max(18px,calc((100% - 900px)/2))}
-header h1{font-size:28px;margin:0 0 4px}header p{margin:0;color:#c7d5dd;font-size:16px}
-main{max-width:900px;margin:auto;padding:16px;display:grid;gap:14px}
-nav{display:flex;gap:8px;flex-wrap:wrap}
-button,.tab{border:0;border-radius:10px;padding:14px 18px;font:600 18px system-ui;cursor:pointer}
-.tab{background:#e1e9ee;color:var(--ink)}.tab.active{background:var(--accent);color:white}
-.card{background:var(--card);border:1px solid var(--line);border-radius:14px;padding:16px;box-shadow:0 2px 8px #172b3a0a}
-h2{font-size:24px;margin:0 0 14px}.grid{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:12px}
-label{display:block;font-size:17px;font-weight:650;color:#43535e;margin-bottom:6px}
-input,select{width:100%;padding:14px;border:1px solid #cbd6dd;border-radius:9px;font:21px system-ui;background:white;color:var(--ink)}
-input:focus,select:focus{outline:2px solid #8cc6d8;border-color:var(--accent)}
-.field{min-width:0}.wide{grid-column:1/-1}
-button.primary{background:var(--accent);color:white;width:100%;margin-top:14px}
+:root{--bg:#f3f6f8;--card:#fff;--ink:#172b3a;--muted:#4f5f6b;--line:#cfdae1;--accent:#176b87;--danger:#b42318;--ok:#137547}
+*{box-sizing:border-box}body{margin:0;background:var(--bg);color:var(--ink);font:24px system-ui,-apple-system,Segoe UI,sans-serif}
+header{background:#172b3a;color:#fff;padding:22px max(18px,calc((100% - 1000px)/2))}
+header h1{font-size:36px;margin:0 0 6px}header p{margin:0;color:#d5e1e8;font-size:20px}
+main{max-width:1000px;margin:auto;padding:16px;display:grid;gap:16px}
+nav{display:flex;gap:10px;flex-wrap:wrap}
+button,.tab{border:0;border-radius:14px;padding:20px 24px;font:700 26px system-ui;cursor:pointer}
+.tab{background:#e1e9ee;color:var(--ink);flex:1}.tab.active{background:var(--accent);color:white}
+.card{background:var(--card);border:1px solid var(--line);border-radius:18px;padding:20px;box-shadow:0 2px 8px #172b3a0a}
+h2{font-size:34px;margin:0 0 18px}
+label{display:block;font-size:24px;font-weight:700;color:#2f3f4a;margin:14px 0 8px}
+input,select{width:100%;padding:18px;border:3px solid #9fb2bd;border-radius:14px;font:30px system-ui;background:white;color:var(--ink)}
+input:focus,select:focus{outline:4px solid #8cc6d8;border-color:var(--accent)}
+input[readonly]{background:#eef3f6}
+.field{min-width:0}
+button.primary{background:var(--accent);color:white;width:100%;margin-top:6px;font-size:30px;padding:24px}
 button.secondary{background:#e7eef2;color:var(--ink)}
 button.danger{background:#fff0ef;color:var(--danger)}
-.note{font-size:17px;color:var(--muted);line-height:1.45}.message{margin-top:10px;font-size:18px;font-weight:600}
+.note{font-size:22px;color:var(--muted);line-height:1.45}.message{margin-top:12px;font-size:24px;font-weight:700}
 .ok{color:var(--ok)}.err{color:var(--danger)}
 .hidden{display:none!important}
-.item{border-top:1px solid var(--line);padding:12px 0}.item:first-child{border-top:0}
-.item-head{display:flex;justify-content:space-between;gap:10px;align-items:center}
-
-.bit-heading{display:flex;align-items:center;gap:7px;min-width:0}
+.step{border:4px solid var(--line);border-radius:20px;padding:18px;background:#fff;margin-bottom:16px}
+.step.current{border-color:var(--accent);box-shadow:0 0 0 4px #176b8722}
+.step.done{border-color:#7fcaa3;background:#f4fbf7}
+.step-title{display:flex;align-items:center;gap:14px;font-size:30px;font-weight:800;margin-bottom:14px}
+.step-num{flex:0 0 auto;width:52px;height:52px;border-radius:50%;background:var(--accent);color:#fff;display:flex;align-items:center;justify-content:center;font-size:30px}
+.step.done .step-num{background:var(--ok)}
+.step.reveal{animation:pop .35s ease}
+@keyframes pop{from{opacity:0;transform:translateY(18px)}to{opacity:1;transform:none}}
+.sub{font-size:22px;font-weight:700;color:var(--muted);margin:16px 0 8px}
+.choices{display:flex;flex-wrap:wrap;gap:12px}
+.choice{background:#e7eef2;color:var(--ink);border:4px solid #b9c8d1;font-size:30px;padding:22px 28px}
+.choice.on{background:var(--accent);color:#fff;border-color:var(--accent)}
+.date-btn{cursor:pointer;background:#fff!important}
+.modal{position:fixed;inset:0;background:#000a;z-index:2000;display:flex;align-items:center;justify-content:center;padding:10px}
+.cal-box{background:#fff;border-radius:22px;padding:18px;width:min(100%,640px);max-height:100%;overflow:auto}
+.cal-head{display:flex;align-items:center;justify-content:space-between;gap:10px;margin-bottom:12px}
+.cal-head button{width:76px;height:76px;font-size:40px;padding:0;flex:0 0 auto}
+#calTitle{font-size:34px;font-weight:800;text-align:center;flex:1}
+.cal-grid{display:grid;grid-template-columns:repeat(7,1fr);gap:6px}
+.cal-dow{text-align:center;font-weight:800;font-size:20px;color:var(--muted);padding:6px 0}
+.cal-day{height:clamp(54px,9vh,76px);padding:0;font-size:32px;font-weight:700;background:#eef3f6;color:var(--ink);border-radius:12px}
+.cal-day.sel{background:var(--accent);color:#fff}.cal-day.today{outline:4px solid #f0b429}
+.cal-day:disabled{background:#f6f7f8;color:#c4ccd2;cursor:default}
+.cal-foot{display:flex;gap:12px;margin-top:14px}.cal-foot button{flex:1}
+.item{border-top:2px solid var(--line);padding:16px 0}.item:first-child{border-top:0}
+.item-head{display:flex;justify-content:space-between;gap:12px;align-items:center;flex-wrap:wrap}
+.bit-heading{display:flex;align-items:center;gap:10px;min-width:0}
 .bit-heading-text{min-width:0}
-.history-toggle{width:44px;height:44px;padding:4px;display:inline-flex;align-items:center;justify-content:center;background:transparent;color:var(--ink);border-radius:8px;flex:0 0 auto}
+.history-toggle{width:56px;height:56px;padding:4px;display:inline-flex;align-items:center;justify-content:center;background:transparent;color:var(--ink);border-radius:10px;flex:0 0 auto}
 .history-toggle:hover{background:#e7eef2}
-.history-toggle svg{width:21px;height:21px;stroke:currentColor;fill:none;stroke-width:2.2;stroke-linecap:round;stroke-linejoin:round}
-.code{font-size:26px;font-weight:750}.meta{font-size:17px;color:var(--muted);margin-top:4px}
-.metrics{display:flex;gap:18px;flex-wrap:wrap;margin-top:8px;font-size:18px}
-.toolbar{display:flex;gap:8px;flex-wrap:wrap}.toolbar button{flex:1}
-table{width:100%;border-collapse:collapse;font-size:18px;display:block;overflow-x:auto;white-space:nowrap}th,td{text-align:left;padding:12px 9px;border-bottom:1px solid var(--line)}th{color:var(--muted);font-size:15px}
-.small{font-size:16px;color:var(--muted)}
-.checkline{display:flex;align-items:flex-start;gap:10px;padding:10px 12px;border:1px solid var(--line);border-radius:9px;background:#fbfcfd;margin-top:8px;font-size:18px;color:var(--ink)}
-.checkline input{width:27px;height:27px;margin:0;flex:0 0 auto}
+.history-toggle svg{width:32px;height:32px;stroke:currentColor;fill:none;stroke-width:2.4;stroke-linecap:round;stroke-linejoin:round}
+.code{font-size:36px;font-weight:800}.meta{font-size:22px;color:var(--muted);margin-top:4px}
+.metrics{display:flex;gap:22px;flex-wrap:wrap;margin-top:10px;font-size:24px}
+.toolbar{display:flex;gap:10px;flex-wrap:wrap}.toolbar button{flex:1}
+table{width:100%;border-collapse:collapse;font-size:24px;display:block;overflow-x:auto;white-space:nowrap}th,td{text-align:left;padding:14px 12px;border-bottom:2px solid var(--line)}th{color:var(--muted);font-size:19px}
+.small{font-size:20px;color:var(--muted)}
+.checkline{display:flex;align-items:flex-start;gap:16px;padding:16px;border:3px solid var(--line);border-radius:14px;background:#fbfcfd;margin-top:12px;font-size:26px;color:var(--ink);margin-bottom:0}
+.checkline input{width:38px;height:38px;margin:0;flex:0 0 auto}
+.checkline .note{font-size:20px}
 .strong-value{font-weight:800;color:var(--ink)}
-.status-tag{font-size:14px;font-weight:750;padding:5px 8px;border-radius:999px;background:#fff0e5;color:#9a4d00;white-space:nowrap}
-.status-tag.lost{background:#fce8e6;color:#a12622}
-.status-tag.retired{background:#fff0e5;color:#8a4b08}
-.edit-btn{padding:11px 15px;background:#e7eef2;color:var(--ink);font-size:16px;border-radius:8px}
-.action-cell{position:relative;overflow:visible}
-.dots-btn{width:46px;height:46px;display:inline-flex;align-items:center;justify-content:center;padding:4px;background:#e7eef2;color:var(--ink);border-radius:9px}
-.dots-btn svg,.row-menu svg,.inline-action svg{width:18px;height:18px;stroke:currentColor;fill:none;stroke-width:2;stroke-linecap:round;stroke-linejoin:round}
-.row-menu{position:fixed;z-index:1000;min-width:210px;padding:5px;background:#fff;border:1px solid var(--line);border-radius:10px;box-shadow:0 8px 24px #172b3a24;display:grid;gap:3px}
-.row-menu button{width:100%;display:flex;align-items:center;gap:9px;text-align:left;padding:13px 13px;border-radius:7px;background:#fff;color:var(--ink);font-size:17px}
-.row-menu button:hover{background:#f0f5f7}
-.row-menu button.delete-action{color:var(--danger)}
-.inline-input{min-width:105px;width:100%;max-width:160px;padding:10px 8px;border:1px solid #b9c8d1;border-radius:7px;font-size:18px}
-.inline-bit-input{min-width:115px;max-width:180px;padding:10px 9px;border:1px solid #b9c8d1;border-radius:7px;font:inherit;font-size:18px;background:#fff;color:var(--ink)}
-.inline-bit-row{align-items:center;gap:10px}
-.inline-bit-actions{display:inline-flex;gap:5px;align-items:center}
-.inline-bit-actions button{padding:11px 14px;font-size:16px;border-radius:8px}
-.inline-bit-actions .save{background:#e8f5ed;color:#12643c}
-.inline-bit-actions .cancel{background:#f1f3f5;color:#42515b}
-.bit-edit-label{font-size:17px;color:var(--muted)}
-.inline-action{padding:11px 13px;background:#e7eef2;color:var(--ink);font-size:16px;border-radius:8px;margin:2px}
-.inline-action.save{background:#e8f5ed;color:#12643c}
-.inline-action.cancel{background:#f1f3f5;color:#42515b}
+.status-tag{font-size:19px;font-weight:800;padding:7px 12px;border-radius:999px;background:#fff0e5;color:#9a4d00;white-space:nowrap}
+.status-tag.lost{background:#fce8e6;color:#a12622}.status-tag.retired{background:#fff0e5;color:#8a4b08}
+.edit-btn{padding:14px 20px;background:#e7eef2;color:var(--ink);font-size:22px;border-radius:12px}
+.action-cell{position:relative;overflow:visible;white-space:nowrap}
+.dots-btn{width:58px;height:58px;display:inline-flex;align-items:center;justify-content:center;padding:4px;background:#e7eef2;color:var(--ink);border-radius:12px}
+.dots-btn svg,.row-menu svg,.inline-action svg{width:28px;height:28px;stroke:currentColor;fill:none;stroke-width:2.2;stroke-linecap:round;stroke-linejoin:round}
+.row-menu{position:fixed;z-index:1000;min-width:260px;padding:6px;background:#fff;border:2px solid var(--line);border-radius:14px;box-shadow:0 8px 24px #172b3a30;display:grid;gap:4px}
+.row-menu button{width:100%;display:flex;align-items:center;gap:12px;text-align:left;padding:16px;border-radius:10px;background:#fff;color:var(--ink);font-size:24px}
+.row-menu button:hover{background:#f0f5f7}.row-menu button.delete-action{color:var(--danger)}
+.inline-input{min-width:130px;width:100%;max-width:210px;padding:12px 10px;border:3px solid #9fb2bd;border-radius:10px;font-size:24px}
+.inline-bit-input{min-width:150px;max-width:230px;padding:12px 10px;border:3px solid #9fb2bd;border-radius:10px;font:inherit;font-size:24px;background:#fff;color:var(--ink)}
+.inline-bit-row{align-items:center;gap:14px}
+.inline-bit-actions{display:inline-flex;gap:8px;align-items:center}
+.inline-bit-actions button{padding:14px 18px;font-size:22px;border-radius:12px}
+.inline-bit-actions .save{background:#e8f5ed;color:#12643c}.inline-bit-actions .cancel{background:#f1f3f5;color:#42515b}
+.bit-edit-label{font-size:22px;color:var(--muted)}
+.inline-action{padding:14px 16px;background:#e7eef2;color:var(--ink);font-size:22px;border-radius:12px;margin:3px}
+.inline-action.save{background:#e8f5ed;color:#12643c}.inline-action.cancel{background:#f1f3f5;color:#42515b}
 .editing-row{background:#f7fafb}
-.editing-banner{padding:10px 12px;background:#eaf4f8;border:1px solid #b9d9e5;border-radius:9px;color:#16566d;font-size:17px;font-weight:650}
-.action-cell{white-space:nowrap}
+.editing-banner{padding:14px 16px;background:#eaf4f8;border:2px solid #b9d9e5;border-radius:12px;color:#16566d;font-size:22px;font-weight:700;margin-bottom:16px}
 #bitEditor{margin:12px 0;padding:14px;background:#f7fafb;border:1px solid var(--line);border-radius:10px}
-@media(max-width:560px){.grid{grid-template-columns:1fr}.wide{grid-column:auto}.card{padding:14px}header{padding:17px}.metrics{gap:10px}}
-.backup-banner{display:flex;gap:10px;align-items:center;justify-content:space-between;flex-wrap:wrap;margin:0 0 12px;padding:10px 12px;background:#fff6e5;border:1px solid #f0d28a;border-radius:10px;color:#6b4a00;font-size:18px}
-.backup-banner button{padding:11px 15px;font-size:17px;background:#f0d28a;color:#4a3300}
+.backup-banner{display:flex;gap:12px;align-items:center;justify-content:space-between;flex-wrap:wrap;margin:0;padding:14px 16px;background:#fff6e5;border:2px solid #f0d28a;border-radius:14px;color:#6b4a00;font-size:22px}
+.backup-banner button{padding:14px 18px;font-size:22px;background:#f0d28a;color:#4a3300}
 </style>
 </head>
 <body>
-<header><h1>Controle de Afiação</h1><p>Cadastro de bits e histórico de afiações · versão 0.9 · uso local no tablet</p></header>
+<header><h1>Controle de Afiação</h1><p>Cadastro de bits e histórico de afiações · versão 1.0 · uso local no tablet</p></header>
 <main>
 <div id="backupBanner" class="backup-banner hidden"><span id="backupBannerText"></span><button type="button" id="backupNow">Baixar backup agora</button></div>
 <nav>
 <button class="tab active" data-tab="novo">Bit novo</button>
-<button class="tab" data-tab="afiacao">Registrar afiação</button>
+<button class="tab" data-tab="afiacao">Registrar uso</button>
 <button class="tab" data-tab="historico">Histórico</button>
 </nav>
 
 <section id="novo" class="card">
 <h2>Cadastrar bit novo</h2>
-<p class="note">Digite a identificação do bit (ex.: 257F). A marca fica vinculada ao bit.</p>
-<div class="grid">
-<div class="field"><label>Identificação do bit</label><input id="previewId" type="text" maxlength="20" autocomplete="off" autocapitalize="characters" placeholder="Ex.: 257F"></div>
-<div class="field"><label>Marca do bit</label><select id="marca"></select></div>
-<div class="field wide"><label>Diâmetro de saída inicial (mm)</label><input id="diamInicial" type="text" inputmode="numeric" autocomplete="off" placeholder="Ex.: 89,0"></div>
-</div>
-<button class="primary" id="saveBit">Cadastrar bit</button><div id="newMsg" class="message" aria-live="polite"></div>
+<div class="step current" id="nStep1"><div class="step-title"><span class="step-num">1</span>Identificação do bit</div>
+<input id="previewId" type="text" maxlength="20" autocomplete="off" autocapitalize="characters" placeholder="Ex.: 257F" aria-label="Identificação do bit"></div>
+<div class="step hidden" id="nStep2"><div class="step-title"><span class="step-num">2</span>Marca do bit</div>
+<div id="marcaChoices" class="choices"></div><select id="marca" class="hidden" aria-label="Marca do bit"></select></div>
+<div class="step hidden" id="nStep3"><div class="step-title"><span class="step-num">3</span>Diâmetro inicial (mm)</div>
+<input id="diamInicial" type="text" inputmode="numeric" autocomplete="off" placeholder="Ex.: 77,8" aria-label="Diâmetro inicial em milímetros"></div>
+<button class="primary hidden" id="saveBit">Cadastrar bit</button><div id="newMsg" class="message" aria-live="polite"></div>
 </section>
 
 <section id="afiacao" class="card hidden">
-<h2>Registrar retorno e afiação</h2>
+<h2>Registrar uso do bit</h2>
 <div id="editingBanner" class="editing-banner hidden">Editando um registro já salvo. As alterações substituirão os dados anteriores.</div>
-<div class="grid">
-<div class="field wide"><label>Digite a identificação do bit</label><input id="bitBusca" type="text" maxlength="20" autocomplete="off" autocapitalize="characters" placeholder="Ex.: 257F"><div id="bitBuscaMsg" class="message err" style="margin-top:6px"></div></div>
-<div class="field wide"><label>Ou escolha na lista</label><select id="bitSelect"><option value="">Selecione um bit</option></select></div>
-<div class="field"><label>Data em que o operador utilizou o bit</label><input id="dataUso" type="date"></div>
-<div class="field"><label>Marca</label><input id="marcaView" readonly placeholder="Preenchida pelo cadastro"></div>
-<div class="field"><label>Perfuratriz utilizada</label><select id="perfuratriz"></select></div>
-<div class="field"><label>Metros furados neste ciclo (m)</label><input id="metros" type="text" inputmode="numeric" autocomplete="off" placeholder="Ex.: 35,00"></div>
-<div class="field"><label>Diâmetro de chegada (mm)</label><input id="diamChegada" type="text" inputmode="numeric" autocomplete="off" placeholder="Ex.: 84,0"></div>
-<div class="field"><label>Diâmetro de saída após afiação (mm)</label><input id="diamSaida" type="text" inputmode="numeric" autocomplete="off" placeholder="Ex.: 82,0"></div>
-<div class="field wide">
-<label>Condição do bit</label>
-<label class="checkline"><input id="perdido" type="checkbox"><span><strong>Bit perdido no furo</strong><br><span class="note">Não foi possível recuperar o bit nem medir o diâmetro de chegada.</span></span></label>
-<label class="checkline"><input id="quebrou" type="checkbox"><span><strong>Quebrou</strong><br><span class="note">O bit quebrou e não voltará para uso. A medição de chegada é opcional, se for possível realizá-la.</span></span></label>
-<label class="checkline"><input id="fimVida" type="checkbox"><span><strong>Fim de vida</strong><br><span class="note">O bit chegou ao fim de sua vida útil e não será mais utilizado. A medição de chegada é opcional, se for possível realizá-la.</span></span></label>
-</div>
-</div>
-<p class="note" id="diamHint">Na afiação normal, o diâmetro de chegada deve ser maior que o de saída. A data registrada é somente a data de utilização anotada pelo operador.</p>
-<div id="calc" class="note"></div>
-<button class="primary" id="saveSharpen">Salvar afiação</button><button class="secondary hidden" id="cancelEdit" type="button" style="width:100%;margin-top:8px">Cancelar edição</button><div id="sharpenMsg" class="message" aria-live="polite"></div>
+<div class="step current" id="uStep1"><div class="step-title"><span class="step-num">1</span>Identificação do bit</div>
+<input id="bitBusca" type="text" maxlength="20" autocomplete="off" autocapitalize="characters" placeholder="Digite, ex.: 257F" aria-label="Digite a identificação do bit"><div id="bitBuscaMsg" class="message err" style="margin-top:8px"></div>
+<div class="sub">Ou escolha na lista</div>
+<select id="bitSelect" aria-label="Escolha o bit na lista"><option value="">Selecione um bit</option></select>
+<div class="sub">Marca</div><input id="marcaView" readonly placeholder="Aparece ao escolher o bit" aria-label="Marca"></div>
+<div class="step hidden" id="uStep2"><div class="step-title"><span class="step-num">2</span>Metros furados (m)</div>
+<input id="metros" type="text" inputmode="numeric" autocomplete="off" placeholder="Ex.: 35,00" aria-label="Metros furados"></div>
+<div class="step hidden" id="uStep3"><div class="step-title"><span class="step-num">3</span><span id="diamLabel">Diâmetro de saída (mm)</span></div>
+<input id="diamSaida" type="text" inputmode="numeric" autocomplete="off" placeholder="Ex.: 77,8" aria-label="Diâmetro de saída em milímetros">
+<label class="checkline"><input id="perdido" type="checkbox"><span><strong>Bit perdido no furo</strong><br><span class="note">Não foi possível recuperar o bit.</span></span></label>
+<label class="checkline"><input id="quebrou" type="checkbox"><span><strong>Quebrou</strong><br><span class="note">O bit quebrou e não volta para uso.</span></span></label>
+<label class="checkline"><input id="fimVida" type="checkbox"><span><strong>Fim de vida</strong><br><span class="note">O bit chegou ao fim da vida útil. Informe o diâmetro final acima, se souber.</span></span></label>
+<p class="note" id="diamHint"></p></div>
+<div class="step hidden" id="uStep4"><div class="step-title"><span class="step-num">4</span>Data de uso</div>
+<input id="dataUso" class="date-btn" readonly inputmode="none" placeholder="Toque para escolher a data" aria-label="Data de uso"></div>
+<div class="step hidden" id="uStep5"><div class="step-title"><span class="step-num">5</span>Perfuratriz</div>
+<div id="rigChoices" class="choices"></div><select id="perfuratriz" class="hidden" aria-label="Perfuratriz"></select></div>
+<button class="primary hidden" id="saveSharpen">Salvar registro</button><button class="secondary hidden" id="cancelEdit" type="button" style="width:100%;margin-top:10px">Cancelar edição</button><div id="sharpenMsg" class="message" aria-live="polite"></div>
 </section>
 
 <section id="historico" class="card hidden">
@@ -138,6 +156,11 @@ table{width:100%;border-collapse:collapse;font-size:18px;display:block;overflow-
 <p class="small">Os dados ficam salvos neste navegador e neste tablet. Exporte um backup regularmente para não perder os registros se limpar os dados do navegador ou trocar de aparelho. <span id="backupInfo"></span></p>
 </section>
 </main>
+<div id="calModal" class="modal hidden"><div class="cal-box" role="dialog" aria-label="Escolher data">
+<div class="cal-head"><button type="button" id="calPrev" class="secondary" aria-label="Mês anterior">‹</button><div id="calTitle"></div><button type="button" id="calNext" class="secondary" aria-label="Próximo mês">›</button></div>
+<div id="calGrid" class="cal-grid"></div>
+<div class="cal-foot"><button type="button" class="secondary" id="calToday">Hoje</button><button type="button" class="secondary" id="calCancel">Cancelar</button></div>
+</div></div>
 <script>
 const KEY='controleAfiação_v1';
 let db={bits:[],sharpenings:[]};
@@ -161,12 +184,50 @@ function ensureLists(){if(!db.lists||typeof db.lists!=='object')db.lists={};['br
 ensureLists();
 function withCurrent(list,value){return value&&!list.includes(value)?[...list,value]:list}
 function fillSelect(sel,items,placeholder,current){const old=current!==undefined?current:sel.value;sel.innerHTML='';const o0=document.createElement('option');o0.value='';o0.textContent=placeholder;sel.append(o0);withCurrent(items,old).forEach(v=>{const o=document.createElement('option');o.value=v;o.textContent=v;sel.append(o)});sel.value=old}
-function fillListSelects(currentRig){fillSelect($('marca'),db.lists.brands,'Selecione a marca');fillSelect($('perfuratriz'),db.lists.rigs,'Selecione a perfuratriz',currentRig)}
+function fillListSelects(currentRig){fillSelect($('marca'),db.lists.brands,'Selecione a marca');fillSelect($('perfuratriz'),db.lists.rigs,'Selecione a perfuratriz',currentRig);renderChoices('marca','marcaChoices');renderChoices('perfuratriz','rigChoices')}
 const BACKUP_KEY='controleAfiação_ultimoBackup';
 function markBackup(){try{localStorage.setItem(BACKUP_KEY,new Date().toISOString())}catch(e){}updateBackupInfo()}
 function updateBackupInfo(){let last=null;try{last=localStorage.getItem(BACKUP_KEY)}catch(e){}const d=last?new Date(last):null,days=d?Math.floor((Date.now()-d.getTime())/86400000):null;const info=document.getElementById('backupInfo');if(info)info.textContent=d?`Último backup: ${d.toLocaleDateString('pt-BR')}.`:'Nenhum backup feito ainda.';const banner=document.getElementById('backupBanner');if(!banner)return;const overdue=db.bits.length>0&&(d===null||days>=7);banner.classList.toggle('hidden',!overdue);document.getElementById('backupBannerText').textContent=d===null?'Você ainda não fez backup dos dados.':`Último backup há ${days} dias.`}
 function todayStr(){const d=new Date(),p=n=>String(n).padStart(2,'0');return `${d.getFullYear()}-${p(d.getMonth()+1)}-${p(d.getDate())}`}
 function persist(){localStorage.setItem(KEY,JSON.stringify(db))}
+function renderChoices(selId,boxId){const sel=$(selId),box=$(boxId);box.innerHTML='';[...sel.options].filter(o=>o.value).forEach(o=>{const b=document.createElement('button');b.type='button';b.className='choice';b.textContent=o.textContent;b.dataset.value=o.value;b.addEventListener('click',()=>{sel.value=o.value;sel.dispatchEvent(new Event('change'))});box.append(b)});syncChoices()}
+function syncChoices(){[['marca','marcaChoices'],['perfuratriz','rigChoices']].forEach(([s,b])=>{document.querySelectorAll(`#${b} .choice`).forEach(x=>x.classList.toggle('on',x.dataset.value===$(s).value))})}
+// Caixas em sequência: cada caixa só aparece quando as anteriores estão preenchidas.
+function applySteps(steps,btn,scroll){
+ let ok=true,fresh=null,cur=true;
+ steps.forEach(([id,done],i)=>{
+  const box=$(id),wasHidden=box.classList.contains('hidden'),d=done();
+  box.classList.toggle('hidden',!ok);
+  if(ok&&wasHidden){box.classList.remove('reveal');void box.offsetWidth;box.classList.add('reveal');if(!fresh)fresh=box}
+  box.classList.toggle('done',ok&&d);
+  box.classList.toggle('current',ok&&!d&&cur);
+  if(ok&&!d)cur=false;
+  const n=box.querySelector('.step-num');if(n)n.textContent=ok&&d?'✓':String(i+1);
+  ok=ok&&d;
+ });
+ $(btn).classList.toggle('hidden',!ok);
+ if(scroll&&fresh)setTimeout(()=>{fresh.scrollIntoView({behavior:'smooth',block:'center'});const f=fresh.querySelector('input:not([readonly]):not([disabled]):not([type=checkbox])');if(f)f.focus({preventScroll:true})},80);
+}
+// Calendário grande
+const MESES=['Janeiro','Fevereiro','Março','Abril','Maio','Junho','Julho','Agosto','Setembro','Outubro','Novembro','Dezembro'],DIAS=['Dom','Seg','Ter','Qua','Qui','Sex','Sáb'];
+let calCb=null,calSel='',calView={y:2026,m:0};
+function openCalendar(iso,cb){calCb=cb;calSel=iso||'';const b=iso?new Date(iso+'T12:00:00'):new Date();calView={y:b.getFullYear(),m:b.getMonth()};renderCalendar();$('calModal').classList.remove('hidden')}
+function closeCalendar(){$('calModal').classList.add('hidden');calCb=null}
+function pickDate(iso){const cb=calCb;closeCalendar();if(cb)cb(iso)}
+function renderCalendar(){
+ const {y,m}=calView,first=new Date(y,m,1).getDay(),days=new Date(y,m+1,0).getDate(),today=todayStr(),p=n=>String(n).padStart(2,'0'),now=new Date();
+ $('calTitle').textContent=`${MESES[m]} ${y}`;
+ const g=$('calGrid');g.innerHTML='';
+ DIAS.forEach(d=>{const h=document.createElement('div');h.className='cal-dow';h.textContent=d;g.append(h)});
+ for(let i=0;i<first;i++)g.append(document.createElement('div'));
+ for(let d=1;d<=days;d++){const iso=`${y}-${p(m+1)}-${p(d)}`,b=document.createElement('button');b.type='button';b.className='cal-day'+(iso===calSel?' sel':'')+(iso===today?' today':'');b.textContent=d;b.disabled=iso>today;b.addEventListener('click',()=>pickDate(iso));g.append(b)}
+ $('calNext').disabled=y>now.getFullYear()||(y===now.getFullYear()&&m>=now.getMonth());
+}
+function shiftMonth(n){let m=calView.m+n,y=calView.y;if(m<0){m=11;y--}if(m>11){m=0;y++}calView={y,m};renderCalendar()}
+$('calPrev').addEventListener('click',()=>shiftMonth(-1));$('calNext').addEventListener('click',()=>shiftMonth(1));
+$('calToday').addEventListener('click',()=>pickDate(todayStr()));$('calCancel').addEventListener('click',closeCalendar);
+$('calModal').addEventListener('click',e=>{if(e.target===$('calModal'))closeCalendar()});
+document.addEventListener('keydown',e=>{if(e.key==='Escape'&&!$('calModal').classList.contains('hidden'))closeCalendar()});
 function numVal(id){return $(id).value.replace(',','.')}
 function fmtNum(v,dec){return v===null||v===undefined||v===''||!Number.isFinite(Number(v))?'':Number(v).toFixed(dec).replace('.',',')}
 // Campo numérico em que os dígitos entram da direita para a esquerda; a vírgula já fica no lugar.
@@ -210,30 +271,54 @@ function refreshSelect(includeInactiveId=null){
  if([...s.options].some(o=>o.value===old))s.value=old;
  if(q){const exact=list.find(b=>String(b.id).toUpperCase()===q);if(exact)s.value=exact.id;else if(list.length===1)s.value=list[0].id}
  $('bitBuscaMsg').textContent=q&&!list.length?'Nenhum bit encontrado com essa identificação.':'';
- updateBrand();
+ updateBrand();updateUseSteps(false);
 }
 $('bitBusca').addEventListener('input',()=>refreshSelect());
 function updateBrand(){const b=db.bits.find(x=>x.id===$('bitSelect').value);$('marcaView').value=b?b.brand:''}
-$('bitSelect').addEventListener('change',updateBrand);
-$('saveBit').addEventListener('click',()=>{const brand=$('marca').value.trim(),raw=Number(numVal('diamInicial')),d=round1(raw),id=$('previewId').value.replace(/[\s-]/g,'').toUpperCase(),y=new Date().getFullYear();if(!id){$('newMsg').textContent='Informe a identificação do bit.';$('newMsg').className='message err';return}if(!brand||!$('diamInicial').value||!Number.isFinite(raw)||raw<=0){$('newMsg').textContent='Informe a marca e um diâmetro válido.';$('newMsg').className='message err';return}if(db.bits.some(b=>String(b.id).toUpperCase()===id)){$('newMsg').textContent=`Já existe um bit com a identificação ${id}.`;$('newMsg').className='message err';return}const number=parseInt(id,10)||null;db.bits.push({id,year:y,number,brand,initialDiameter:d,active:true,createdAt:new Date().toISOString()});persist();$('marca').value='';$('diamInicial').value='';$('previewId').value='';$('newMsg').textContent=`Bit ${id} cadastrado.`;$('newMsg').className='message ok';updatePreview();refreshSelect()});
-function updateConditionFields(){const lost=$('perdido').checked,broke=$('quebrou').checked,endLife=$('fimVida').checked,retired=broke||endLife;$('diamChegada').disabled=lost;$('diamSaida').disabled=lost||retired;if(lost){$('diamChegada').value='';$('diamSaida').value='';$('diamHint').textContent='Bit perdido no furo: não informe diâmetros. O bit permanece disponível no cadastro para novos registros caso seja recuperado.'}else if(broke||endLife){$('diamSaida').value='';$('diamHint').textContent=broke?'Bit quebrou: o diâmetro de chegada é opcional, se for possível medi-lo. O bit ficará bloqueado para novos lançamentos.':'Fim de vida: o diâmetro de chegada é opcional, se for possível medi-lo. O bit ficará bloqueado para novos lançamentos.'}else{$('diamChegada').disabled=false;$('diamSaida').disabled=false;$('diamHint').textContent='Na afiação normal, o diâmetro de chegada deve ser maior que o de saída. A data registrada é somente a data de utilização anotada pelo operador.'}$('saveSharpen').textContent=editingRecordId?'Salvar alterações':(lost||retired)?'Salvar ocorrência':'Salvar afiação';updateCalc()}
-function updateCalc(){const a=Number(numVal('diamChegada')),b=Number(numVal('diamSaida'));$('calc').textContent=(!$('perdido').checked&&!$('quebrou').checked&&!$('fimVida').checked&&$('diamChegada').value&&$('diamSaida').value&&a>b)?`Remoção de material na afiação: ${formatDiameter(round1(a-b))} mm`:''}
-function bindConditionCheckbox(id){$(id).addEventListener('change',()=>{if($(id).checked){['perdido','quebrou','fimVida'].filter(other=>other!==id).forEach(other=>$(other).checked=false)}updateConditionFields()})}
-['perdido','quebrou','fimVida'].forEach(bindConditionCheckbox);
-[['diamInicial',1,3],['diamChegada',1,3],['diamSaida',1,3],['metros',2,6]].forEach(([id,d,m])=>maskInput($(id),d,m));
-['diamChegada','diamSaida'].forEach(id=>$(id).addEventListener('input',updateCalc));
+$('bitSelect').addEventListener('change',()=>{updateBrand();updateUseSteps(true)});
+$('saveBit').addEventListener('click',()=>{const brand=$('marca').value.trim(),raw=Number(numVal('diamInicial')),d=round1(raw),id=$('previewId').value.replace(/[\s-]/g,'').toUpperCase(),y=new Date().getFullYear();if(!id){$('newMsg').textContent='Informe a identificação do bit.';$('newMsg').className='message err';return}if(!brand||!$('diamInicial').value||!Number.isFinite(raw)||raw<=0){$('newMsg').textContent='Informe a marca e um diâmetro válido.';$('newMsg').className='message err';return}if(db.bits.some(b=>String(b.id).toUpperCase()===id)){$('newMsg').textContent=`Já existe um bit com a identificação ${id}.`;$('newMsg').className='message err';return}const number=parseInt(id,10)||null;db.bits.push({id,year:y,number,brand,initialDiameter:d,active:true,createdAt:new Date().toISOString()});persist();$('marca').value='';$('diamInicial').value='';$('previewId').value='';updateNewSteps(false);$('newMsg').textContent=`Bit ${id} cadastrado.`;$('newMsg').className='message ok';updatePreview();refreshSelect()});
+function getDate(){return $('dataUso').dataset.iso||''}
+function setDate(iso){$('dataUso').dataset.iso=iso||'';$('dataUso').value=iso?formatDate(iso):''}
+function conditionOf(){return $('perdido').checked?'perdido':$('quebrou').checked?'quebrou':$('fimVida').checked?'fim_vida':'afiado'}
+function updateConditionFields(){
+ const c=conditionOf(),off=c==='perdido'||c==='quebrou';
+ $('diamSaida').disabled=off;if(off)$('diamSaida').value='';
+ $('diamLabel').textContent=c==='fim_vida'?'Diâmetro final do bit (mm) — opcional':'Diâmetro de saída (mm)';
+ $('diamHint').textContent=c==='perdido'?'Bit perdido no furo: não informe diâmetro. O bit continua disponível caso seja recuperado.':c==='quebrou'?'Bit quebrou: não informe diâmetro. O bit ficará bloqueado para novos registros.':c==='fim_vida'?'Fim de vida: informe o diâmetro final, se souber. O bit ficará bloqueado para novos registros.':'';
+}
+function updateUseSteps(scroll){syncChoices();applySteps([['uStep1',()=>$('bitSelect').value!==''],['uStep2',()=>Number(numVal('metros'))>0],['uStep3',()=>conditionOf()!=='afiado'||Number(numVal('diamSaida'))>0],['uStep4',()=>getDate()!==''],['uStep5',()=>$('perfuratriz').value!=='']],'saveSharpen',scroll)}
+function updateNewSteps(scroll){syncChoices();applySteps([['nStep1',()=>$('previewId').value.trim()!==''],['nStep2',()=>$('marca').value!==''],['nStep3',()=>Number(numVal('diamInicial'))>0]],'saveBit',scroll)}
+[['diamInicial',1,3],['diamSaida',1,3],['metros',2,6]].forEach(([id,d,m])=>maskInput($(id),d,m));
+['perdido','quebrou','fimVida'].forEach(id=>$(id).addEventListener('change',()=>{if($(id).checked)['perdido','quebrou','fimVida'].filter(o=>o!==id).forEach(o=>$(o).checked=false);updateConditionFields();updateUseSteps(true)}));
+$('metros').addEventListener('input',()=>updateUseSteps(false));
+$('diamSaida').addEventListener('input',()=>updateUseSteps(false));
+$('dataUso').addEventListener('click',()=>openCalendar(getDate(),iso=>{setDate(iso);updateUseSteps(true)}));
+$('perfuratriz').addEventListener('change',()=>updateUseSteps(true));
+$('previewId').addEventListener('input',()=>updateNewSteps(false));
+$('marca').addEventListener('change',()=>updateNewSteps(true));
+$('diamInicial').addEventListener('input',()=>updateNewSteps(false));
 let editingRecordId=null;
-function resetRecordForm(){editingRecordId=null;$('editingBanner').classList.add('hidden');$('cancelEdit').classList.add('hidden');$('saveSharpen').textContent='Salvar afiação';$('bitSelect').disabled=false;$('bitBusca').disabled=false;$('bitBusca').value='';$('dataUso').value='';$('perfuratriz').value='';$('metros').value='';$('diamChegada').value='';$('diamSaida').value='';$('perdido').checked=false;$('quebrou').checked=false;$('fimVida').checked=false;$('sharpenMsg').textContent='';updateConditionFields();refreshSelect()}
+function resetRecordForm(){editingRecordId=null;$('editingBanner').classList.add('hidden');$('cancelEdit').classList.add('hidden');$('saveSharpen').textContent='Salvar registro';$('bitSelect').disabled=false;$('bitBusca').disabled=false;$('bitBusca').value='';$('bitSelect').value='';setDate('');$('perfuratriz').value='';$('metros').value='';$('diamSaida').value='';['perdido','quebrou','fimVida'].forEach(i=>$(i).checked=false);$('sharpenMsg').textContent='';updateConditionFields();refreshSelect()}
 $('cancelEdit').addEventListener('click',resetRecordForm);
-function openEditRecord(rid){const r=db.sharpenings.find(x=>x.rid===rid);if(!r)return;editingRecordId=rid;$('bitBusca').value='';showTab('afiacao');refreshSelect(r.bitId);$('bitSelect').value=r.bitId;$('bitSelect').disabled=true;$('bitBusca').disabled=true;updateBrand();$('dataUso').value=r.date||'';fillListSelects(r.rig||'');$('perfuratriz').value=r.rig||'';$('metros').value=fmtNum(r.meters,2);$('diamChegada').value=fmtNum(r.arrival,1);$('diamSaida').value=fmtNum(r.departure,1);$('perdido').checked=r.status==='perdido';$('quebrou').checked=r.status==='quebrou'||r.status==='inutilizado';$('fimVida').checked=r.status==='fim_vida';$('editingBanner').classList.remove('hidden');$('cancelEdit').classList.remove('hidden');updateConditionFields();$('saveSharpen').textContent='Salvar alterações';$('sharpenMsg').textContent='';window.scrollTo({top:0,behavior:'smooth'})}
+function openEditRecord(rid){const r=db.sharpenings.find(x=>x.rid===rid);if(!r)return;editingRecordId=rid;$('bitBusca').value='';showTab('afiacao');refreshSelect(r.bitId);$('bitSelect').value=r.bitId;$('bitSelect').disabled=true;$('bitBusca').disabled=true;updateBrand();setDate(r.date||'');fillListSelects(r.rig||'');$('perfuratriz').value=r.rig||'';$('metros').value=fmtNum(r.meters,2);const st=r.status==='inutilizado'?'quebrou':r.status,shown=st==='afiado'?r.departure:st==='fim_vida'?(r.departure??r.arrival):null;$('diamSaida').value=fmtNum(shown,1);$('perdido').checked=st==='perdido';$('quebrou').checked=st==='quebrou';$('fimVida').checked=st==='fim_vida';$('editingBanner').classList.remove('hidden');$('cancelEdit').classList.remove('hidden');updateConditionFields();updateUseSteps(false);$('saveSharpen').textContent='Salvar alterações';$('sharpenMsg').textContent='';window.scrollTo({top:0,behavior:'smooth'})}
 $('saveSharpen').addEventListener('click',()=>{
- const bit=db.bits.find(b=>b.id===$('bitSelect').value),date=$('dataUso').value,rig=$('perfuratriz').value,meters=Number(numVal('metros')),lost=$('perdido').checked,broke=$('quebrou').checked,endLife=$('fimVida').checked,retired=broke||endLife,rawA=numVal('diamChegada'),rawS=numVal('diamSaida'),a=rawA?round1(rawA):null,s=rawS?round1(rawS):null;
- let msg='';if(!bit)msg='Selecione um bit.';else if(!editingRecordId&&bit.active===false)msg='Este bit já teve sua vida útil encerrada e não pode receber novos registros.';else if(!date)msg='Informe a data em que o operador utilizou o bit.';else if(date>todayStr())msg='A data de utilização não pode ser futura.';else if(!rig)msg='Selecione a perfuratriz utilizada.';else if(!$('metros').value||!Number.isFinite(meters)||meters<=0)msg='Informe os metros furados neste ciclo.';else if(!lost&&!retired&&(!rawA||!rawS||a<=0||s<=0))msg='Informe os dois diâmetros.';else if(!lost&&!retired&&a<=s)msg='Inconsistência: o diâmetro de chegada precisa ser maior que o de saída.';else if(retired&&rawA&&(!Number.isFinite(a)||a<=0))msg='Se informar o diâmetro de chegada, ele precisa ser maior que zero.';
+ const bit=db.bits.find(b=>b.id===$('bitSelect').value),date=getDate(),rig=$('perfuratriz').value,meters=Number(numVal('metros')),c=conditionOf(),rawD=numVal('diamSaida'),d=rawD?round1(rawD):null;
+ let msg='';
+ if(!bit)msg='Escolha o bit.';
+ else if(!editingRecordId&&bit.active===false)msg='Este bit já teve sua vida útil encerrada e não pode receber novos registros.';
+ else if(!numVal('metros')||!Number.isFinite(meters)||meters<=0)msg='Informe os metros furados.';
+ else if(c==='afiado'&&(!rawD||!Number.isFinite(d)||d<=0))msg='Informe o diâmetro de saída.';
+ else if(c==='fim_vida'&&rawD&&(!Number.isFinite(d)||d<=0))msg='O diâmetro final precisa ser maior que zero.';
+ else if(!date)msg='Escolha a data de uso.';
+ else if(date>todayStr())msg='A data de uso não pode ser futura.';
+ else if(!rig)msg='Escolha a perfuratriz.';
  if(msg){$('sharpenMsg').textContent=msg;$('sharpenMsg').className='message err';return}
  if(db.sharpenings.some(r=>r.bitId===bit.id&&r.date===date&&r.rig===rig&&r.rid!==editingRecordId)&&!confirm('Já existe um registro deste bit nesta data e perfuratriz. Salvar mesmo assim?'))return;
- const wasEditing=!!editingRecordId;const status=lost?'perdido':broke?'quebrou':endLife?'fim_vida':'afiado';const values={date,rig,meters,arrival:lost?null:a,departure:(lost||retired)?null:s,removed:(!lost&&!retired)?round1(a-s):null,status};
+ if(d!==null&&d>Number(bit.initialDiameter)&&!confirm('O diâmetro informado é maior que o diâmetro inicial do bit. Salvar mesmo assim?'))return;
+ const wasEditing=!!editingRecordId,values={date,rig,meters,arrival:null,departure:(c==='afiado'||c==='fim_vida')?d:null,removed:null,status:c};
  if(editingRecordId){const existing=db.sharpenings.find(r=>r.rid===editingRecordId);Object.assign(existing,values)}else{db.sharpenings.push({rid:uid(),bitId:bit.id,...values,createdAt:new Date().toISOString()})}
- syncBitActivity(bit.id);persist();const savedId=bit.id;resetRecordForm();$('sharpenMsg').textContent=wasEditing?`Registro do bit ${savedId} atualizado.`:status==='perdido'?`Ciclo do bit ${savedId} registrado como perdido no furo. Ele continua disponível caso seja recuperado.`:status==='quebrou'?`Bit ${savedId} registrado como Quebrou e bloqueado para novos lançamentos.`:status==='fim_vida'?`Bit ${savedId} registrado como Fim de vida e bloqueado para novos lançamentos.`:`Afiação do bit ${savedId} registrada.`;$('sharpenMsg').className='message ok';
+ syncBitActivity(bit.id);persist();const savedId=bit.id;resetRecordForm();
+ $('sharpenMsg').textContent=wasEditing?`Registro do bit ${savedId} atualizado.`:c==='perdido'?`Bit ${savedId} registrado como perdido no furo. Ele continua disponível caso seja recuperado.`:c==='quebrou'?`Bit ${savedId} registrado como Quebrou e bloqueado para novos registros.`:c==='fim_vida'?`Bit ${savedId} registrado como Fim de vida e bloqueado para novos registros.`:`Uso do bit ${savedId} registrado.`;$('sharpenMsg').className='message ok';
 });
 let inlineEditingId=null;
 function svgIcon(kind){
@@ -262,39 +347,25 @@ function makeInlineSelect(field,value,options){
  options.forEach(([v,label])=>{const o=document.createElement('option');o.value=v;o.textContent=label;select.append(o)});
  select.value=value;return select;
 }
-function updateInlineCondition(row){
- const status=row.querySelector('[data-field="status"]').value;
- const arrival=row.querySelector('[data-field="arrival"]');
- const departure=row.querySelector('[data-field="departure"]');
- arrival.disabled=status==='perdido';departure.disabled=status==='perdido'||isTerminalStatus(status);
- if(status==='perdido'){arrival.value='';departure.value=''}
- else if(isTerminalStatus(status))departure.value='';
- }
+function makeInlineDate(iso){const i=document.createElement('input');i.className='inline-input';i.dataset.field='date';i.readOnly=true;i.inputMode='none';i.dataset.iso=iso||'';i.value=iso?formatDate(iso):'';i.style.cursor='pointer';i.style.minWidth='190px';i.addEventListener('click',()=>openCalendar(i.dataset.iso,v=>{i.dataset.iso=v;i.value=formatDate(v)}));return i}
+function updateInlineCondition(row){const status=row.querySelector('[data-field="status"]').value,d=row.querySelector('[data-field="departure"]');d.disabled=status==='perdido'||status==='quebrou';if(d.disabled)d.value=''}
 function showHistoryFeedback(message,type='ok'){
  const el=$('historyFeedback');el.textContent=message;el.className=`message ${type}`;
 }
 function saveInlineRecord(rid,bitId,row){
  const r=db.sharpenings.find(x=>x.rid===rid);if(!r)return;
- const date=row.querySelector('[data-field="date"]').value;
- const rig=row.querySelector('[data-field="rig"]').value;
- const metersRaw=row.querySelector('[data-field="meters"]').value.replace(',','.');
- const meters=Number(metersRaw);
- const status=row.querySelector('[data-field="status"]').value;
- const arrivalRaw=row.querySelector('[data-field="arrival"]').value.replace(',','.');
- const departureRaw=row.querySelector('[data-field="departure"]').value.replace(',','.');
- const arrival=arrivalRaw?round1(arrivalRaw):null;
- const departure=departureRaw?round1(departureRaw):null;
+ const f=name=>row.querySelector(`[data-field="${name}"]`);
+ const date=f('date').dataset.iso||'',rig=f('rig').value,metersRaw=f('meters').value.replace(',','.'),meters=Number(metersRaw),status=f('status').value,depRaw=f('departure').value.replace(',','.'),departure=depRaw?round1(depRaw):null;
  let error='';
- if(!date)error='Informe a data de utilização.';
- else if(date>todayStr())error='A data de utilização não pode ser futura.';
+ if(!date)error='Escolha a data de uso.';
+ else if(date>todayStr())error='A data de uso não pode ser futura.';
  else if(!rig)error='Selecione a perfuratriz.';
  else if(!metersRaw||!Number.isFinite(meters)||meters<=0)error='Informe uma metragem válida maior que zero.';
- else if(status==='afiado'&&(!arrivalRaw||!departureRaw||arrival<=0||departure<=0))error='Na afiação normal, informe os dois diâmetros.';
- else if(status==='afiado'&&arrival<=departure)error='O diâmetro de chegada precisa ser maior que o de saída.';
- else if(isTerminalStatus(status)&&arrivalRaw&&(!Number.isFinite(arrival)||arrival<=0))error='O diâmetro de chegada deve ser maior que zero.';
+ else if(status==='afiado'&&(!depRaw||!Number.isFinite(departure)||departure<=0))error='Informe o diâmetro de saída.';
+ else if(status==='fim_vida'&&depRaw&&(!Number.isFinite(departure)||departure<=0))error='O diâmetro final deve ser maior que zero.';
  if(error){showHistoryFeedback(error,'err');return}
  if(db.sharpenings.some(x=>x.bitId===bitId&&x.date===date&&x.rig===rig&&x.rid!==rid)&&!confirm('Já existe um registro deste bit nesta data e perfuratriz. Salvar mesmo assim?'))return;
- Object.assign(r,{date,rig,meters,status,arrival:status==='perdido'?null:arrival,departure:status==='afiado'?departure:null,removed:status==='afiado'?round1(arrival-departure):null});
+ Object.assign(r,{date,rig,meters,status,arrival:null,departure:(status==='afiado'||status==='fim_vida')?departure:null,removed:null});
  syncBitActivity(bitId);persist();inlineEditingId=null;renderHistory();refreshSelect();showHistoryFeedback(`Registro do bit ${bitId} atualizado.`,'ok');
 }
 function deleteRecord(rid,bitId){
@@ -346,20 +417,20 @@ function renderHistory(){
    metrics.classList.add('inline-bit-row');
    const brandWrap=document.createElement('span');brandWrap.className='bit-edit-label';brandWrap.append(document.createTextNode('Marca: '),makeInlineBitBrand(bit.brand));
    const initial=document.createElement('span');initial.className='bit-edit-label';initial.append(document.createTextNode('Diâmetro inicial de saída: '),makeInlineBitDiameter(bit.initialDiameter),document.createTextNode(' mm'));
-   const total=document.createElement('span');total.innerHTML=`Total perfurado registrado: <strong class="strong-value">${totalMeters.toLocaleString('pt-BR')} m</strong>`;
+   const total=document.createElement('span');total.innerHTML=`Total perfurado registrado: <strong class="strong-value">${fmtNum(totalMeters,2)} m</strong>`;
    const actions=document.createElement('span');actions.className='inline-bit-actions';
    const saveBit=document.createElement('button');saveBit.type='button';saveBit.className='save';saveBit.textContent='Salvar';saveBit.addEventListener('click',()=>saveInlineBit(bit.id,metrics));
    const cancelBit=document.createElement('button');cancelBit.type='button';cancelBit.className='cancel';cancelBit.textContent='Cancelar';cancelBit.addEventListener('click',()=>{inlineEditingBitId=null;renderHistory()});
    actions.append(saveBit,cancelBit);metrics.append(brandWrap,initial,total,actions);
   }else{
    const initial=document.createElement('span');initial.innerHTML=`Diâmetro inicial de saída: <strong class="strong-value">${formatDiameter(bit.initialDiameter)} mm</strong>`;
-   const total=document.createElement('span');total.innerHTML=`Total perfurado registrado: <strong class="strong-value">${totalMeters.toLocaleString('pt-BR')} m</strong>`;
+   const total=document.createElement('span');total.innerHTML=`Total perfurado registrado: <strong class="strong-value">${fmtNum(totalMeters,2)} m</strong>`;
    metrics.append(initial,total);
   }
   wrap.append(metrics);
   if(expandedBitIds.has(bit.id)){
    if(records.length){
-    const table=document.createElement('table');table.innerHTML='<thead><tr><th>Data de uso</th><th>Perfuratriz</th><th>Metros</th><th>Desgaste na furação</th><th>Chegada</th><th>Saída</th><th>Situação</th><th>Ação</th></tr></thead>';
+    const table=document.createElement('table');table.innerHTML='<thead><tr><th>Data de uso</th><th>Perfuratriz</th><th>Metros</th><th>Diâmetro</th><th>Situação</th><th>Ação</th></tr></thead>';
    const tbody=document.createElement('tbody');
    records.forEach(r=>{
     const w=wearMap.get(r.rid)||{wear:null,note:''},status=r.status||'afiado';
@@ -368,12 +439,10 @@ function renderHistory(){
     const tr=document.createElement('tr');
     if(inlineEditingId===r.rid){
      tr.className='editing-row';
-     const dateCell=document.createElement('td');dateCell.append(makeInlineInput('date','date',r.date));tr.append(dateCell);
+     const dateCell=document.createElement('td');dateCell.append(makeInlineDate(r.date));tr.append(dateCell);
      const rigCell=document.createElement('td');rigCell.append(makeInlineSelect('rig',r.rig||'',[['','Selecione'],...withCurrent(db.lists.rigs,r.rig).map(v=>[v,v])]));tr.append(rigCell);
      const metersCell=document.createElement('td');metersCell.append(makeInlineMasked('meters',r.meters,2,6));tr.append(metersCell);
-     const wearCell=document.createElement('td');wearCell.textContent=wearText;tr.append(wearCell);
-     const arrivalCell=document.createElement('td');arrivalCell.append(makeInlineMasked('arrival',r.arrival,1,3));tr.append(arrivalCell);
-     const departureCell=document.createElement('td');departureCell.append(makeInlineMasked('departure',r.departure,1,3));tr.append(departureCell);
+     const departureCell=document.createElement('td');departureCell.append(makeInlineMasked('departure',r.departure??(status==='fim_vida'?r.arrival:null),1,3));tr.append(departureCell);
      const statusCell=document.createElement('td');statusCell.append(makeInlineSelect('status',status,[['afiado','Afiação'],['perdido','Perdido no furo'],['quebrou','Quebrou'],['fim_vida','Fim de vida']]));tr.append(statusCell);
      const action=document.createElement('td');action.className='action-cell';
      const save=document.createElement('button');save.type='button';save.className='inline-action save';save.title='Salvar alterações';save.innerHTML=svgIcon('save')+' Salvar';save.addEventListener('click',()=>saveInlineRecord(r.rid,bit.id,tr));
@@ -382,7 +451,7 @@ function renderHistory(){
      tr.querySelector('[data-field="status"]').addEventListener('change',()=>updateInlineCondition(tr));
      updateInlineCondition(tr);
     }else{
-     const vals=[formatDate(r.date),r.rig||'—',`${Number(r.meters||0).toLocaleString('pt-BR')} m`,wearText,formatDiameter(r.arrival),formatDiameter(r.departure),label];
+     const shown=(status==='afiado'||status==='fim_vida')?(r.departure??(status==='fim_vida'?r.arrival:null)):null;const vals=[formatDate(r.date),r.rig||'—',`${fmtNum(r.meters||0,2)} m`,formatDiameter(shown),label];
      vals.forEach(v=>{const td=document.createElement('td');td.textContent=v;tr.append(td)});
      const action=document.createElement('td');action.className='action-cell';
      const more=document.createElement('button');more.type='button';more.className='dots-btn';more.title='Mais ações';more.setAttribute('aria-label','Mais ações');more.setAttribute('aria-expanded','false');more.innerHTML=svgIcon('more');
@@ -410,7 +479,6 @@ function renderHistory(){
     tbody.append(tr);
    });
     table.append(tbody);wrap.append(table);
-    if(wearMapHasGap(wearMap,records)){const note=document.createElement('p');note.className='small';note.textContent='* Após um registro de bit perdido, o desgaste indicado compara a última saída medida com a chegada seguinte. Portanto, pode abranger mais de um ciclo de furação.';wrap.append(note)}
    }else{const p=document.createElement('div');p.className='meta';p.textContent='Ainda não retornou para afiação.';wrap.append(p)}
   }
   list.append(wrap);
@@ -435,16 +503,15 @@ $('exportCsv').addEventListener('click',()=>{
  const rows=[...db.bits].sort((a,b)=>String(a.id).localeCompare(String(b.id),undefined,{numeric:true})).map(b=>{
   const rs=bitRecords(b.id),first=rs.find(r=>r.date),last=rs[rs.length-1];
   let current=Number(b.initialDiameter),sharpenings=0,meters=0;
-  rs.forEach(r=>{meters+=Number(r.meters||0);const has=v=>v!==null&&v!==undefined&&v!=='';if(r.status==='afiado'){sharpenings++;if(has(r.departure))current=Number(r.departure)}else if(isTerminalStatus(r.status)&&has(r.arrival))current=Number(r.arrival)});
+  rs.forEach(r=>{meters+=Number(r.meters||0);const has=v=>v!==null&&v!==undefined&&v!=='';if(r.status==='afiado'){sharpenings++;if(has(r.departure))current=Number(r.departure)}else if(isTerminalStatus(r.status)){if(has(r.departure))current=Number(r.departure);else if(has(r.arrival))current=Number(r.arrival)}});
   const st=last?last.status:'afiado',status=st==='perdido'?'Perda':isTerminalStatus(st)?'Fim':'Utilizando';
   const m=String(b.id).match(/^\d+(.*)$/),name=String(b.brand||'').toUpperCase(),brand=name==='ALTA PERFORMANCE'?'ALT PERF':name;
   const row=Array(22).fill('');
   row[0]=first?us(first.date):fromIso(b.createdAt);row[1]=m?m[1]:'';row[2]=b.id;row[4]=brand;row[7]=fmtNum(meters,2);row[8]=formatDiameter(b.initialDiameter);row[9]=formatDiameter(current);row[11]=String(sharpenings);row[15]=status;row[21]=status==='Utilizando'?'':us(last.date);
   return row});
  download('controle-afiacao.csv',rows.map(r=>r.map(cell).join(';')).join('\r\n'),'text/csv;charset=utf-8')});
-$('dataUso').max=todayStr();
 fillListSelects();updateBackupInfo();
-updatePreview();refreshSelect();updateConditionFields();
+updatePreview();refreshSelect();updateConditionFields();updateUseSteps(false);updateNewSteps(false);
 if(location.protocol.startsWith('http')){
  if('serviceWorker' in navigator)navigator.serviceWorker.register('sw.js').catch(()=>{});
  if(navigator.storage&&navigator.storage.persist)navigator.storage.persist().catch(()=>{});
