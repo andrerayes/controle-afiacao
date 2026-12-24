@@ -96,44 +96,40 @@ table{width:100%;border-collapse:collapse;font-size:24px;display:block;overflow-
 #bitEditor{margin:12px 0;padding:14px;background:#f7fafb;border:1px solid var(--line);border-radius:10px}
 .backup-banner{display:flex;gap:12px;align-items:center;justify-content:space-between;flex-wrap:wrap;margin:0;padding:14px 16px;background:#fff6e5;border:2px solid #f0d28a;border-radius:14px;color:#6b4a00;font-size:22px}
 .backup-banner button{padding:14px 18px;font-size:22px;background:#f0d28a;color:#4a3300}
+nav{flex-direction:column}
+.navgroup{display:flex;gap:10px;align-items:center;flex-wrap:wrap}
+.navlabel{font-size:20px;font-weight:800;color:var(--muted);width:92px;flex:0 0 auto}
+.navgroup .tab{flex:1;padding:16px 10px;font-size:24px}
 .rig-card{border:3px solid var(--line);border-radius:18px;padding:16px;margin-bottom:16px;background:#fff}
 .rig-head{display:flex;justify-content:space-between;align-items:baseline;gap:12px;flex-wrap:wrap;margin-bottom:12px}
 .rig-name{font-size:38px;font-weight:800}
-.pos-grid{display:grid;grid-template-columns:repeat(4,1fr);gap:10px;margin-bottom:14px}
+.pos-grid{display:grid;grid-template-columns:repeat(4,1fr);gap:10px}
 @media(max-width:820px){.pos-grid{grid-template-columns:repeat(2,1fr)}}
 .pos-box{border:3px solid #9fb2bd;border-radius:14px;padding:12px;background:#f7fafb;min-width:0;text-align:left;font:inherit;color:var(--ink);display:block;width:100%}
 .pos-box.empty{border-style:dashed;color:var(--muted);background:#fff}
 .pos-n{font-size:20px;font-weight:800;color:var(--muted)}
 .pos-code{font-size:26px;font-weight:800;word-break:break-all;margin:4px 0}
 .pos-m{font-size:20px;color:var(--muted)}
-button.pos-box{cursor:pointer;padding:12px}
-.pos-box.sel{border-color:var(--accent);background:#e3f1f6;box-shadow:0 0 0 4px #176b8733}
-.arrow{font-size:38px;text-align:center;color:var(--muted);margin:2px 0 8px}
-details.adj{margin-top:16px;border:2px solid var(--line);border-radius:12px;padding:12px}
-details.adj summary{font-size:22px;font-weight:700;cursor:pointer}
-.stepper{display:flex;align-items:center;gap:18px}
-.stepper button{width:90px;padding:14px;font-size:42px}
-.stepper .qty{font-size:46px;font-weight:800;min-width:70px;text-align:center}
-.leave-box{border:3px solid var(--line);border-radius:14px;padding:14px;margin-top:14px;background:#fbfcfd}
-.leave-box h4{margin:0 0 4px;font-size:28px}
+button.pos-box{cursor:pointer}
+button.pos-box:active{background:#e3f1f6;border-color:var(--accent)}
+.hinfo{border:3px solid var(--line);border-radius:14px;padding:14px;margin-bottom:16px;background:#f7fafb}
+.hinfo .code{font-size:40px}
 .hitem{border-top:2px solid var(--line);padding:14px 0}
 .hitem:first-child{border-top:0}
 .hrow{display:flex;justify-content:space-between;gap:12px;align-items:center;flex-wrap:wrap}
 .hdet{margin-top:12px;padding:14px;background:#f7fafb;border-radius:12px;font-size:22px;line-height:1.6}
 .hdet b{color:var(--muted);font-weight:700}
 .hok{background:#e8f5ed;color:#12643c}.hfim{background:#fff0e5;color:#8a4b08}.hperda{background:#fce8e6;color:#a12622}
-.avail-box{border:3px dashed #b9c8d1;border-radius:14px;padding:12px 14px;margin-bottom:16px;font-size:22px}
+.warnbox{padding:16px;background:#fff6e5;border:3px solid #f0d28a;border-radius:14px;color:#6b4a00;font-size:24px;line-height:1.4;margin-bottom:16px}
 </style>
 </head>
 <body>
-<header><h1>Controle de Afiação</h1><p>Controle de bits e hastes · versão 1.1 · uso local no tablet</p></header>
+<header><h1>Controle de Afiação</h1><p>Controle de bits e hastes · versão 1.2 · uso local no tablet</p></header>
 <main>
 <div id="backupBanner" class="backup-banner hidden"><span id="backupBannerText"></span><button type="button" id="backupNow">Baixar backup agora</button></div>
 <nav>
-<button class="tab active" data-tab="novo">Bit novo</button>
-<button class="tab" data-tab="afiacao">Registrar uso</button>
-<button class="tab" data-tab="historico">Histórico</button>
-<button class="tab" data-tab="hastes">Hastes</button>
+<div class="navgroup"><span class="navlabel">Bits</span><button class="tab active" data-tab="novo">Bit novo</button><button class="tab" data-tab="afiacao">Registrar uso</button><button class="tab" data-tab="historico">Histórico</button></div>
+<div class="navgroup"><span class="navlabel">Hastes</span><button class="tab" data-tab="hnova">Haste nova</button><button class="tab" data-tab="hastes">Hastes</button><button class="tab" data-tab="hhist">Histórico</button></div>
 </nav>
 
 <section id="novo" class="card">
@@ -183,49 +179,52 @@ details.adj summary{font-size:22px;font-weight:700;cursor:pointer}
 </div>
 <p class="small">Os dados ficam salvos neste navegador e neste tablet. Exporte um backup regularmente para não perder os registros se limpar os dados do navegador ou trocar de aparelho. <span id="backupInfo"></span></p>
 </section>
+<section id="hnova" class="card hidden">
+<h2>Cadastrar haste nova</h2>
+<div id="hnBlocked" class="warnbox hidden">Todas as máquinas já estão com 4 hastes. Para cadastrar uma haste nova, primeiro dê <b>fim</b> ou <b>perda</b> a uma haste, ou mude-a de máquina, na aba <b>Hastes</b>.</div>
+<div id="hnForm">
+<div class="step current" id="hnStep1"><div class="step-title"><span class="step-num">1</span>Marca da haste</div><div id="hnBrandChoices" class="choices"></div></div>
+<div class="step hidden" id="hnStep2"><div class="step-title"><span class="step-num">2</span>Data de entrada</div><input id="hnDate" class="date-btn" readonly inputmode="none" placeholder="Toque para escolher a data" aria-label="Data de entrada"></div>
+<div class="step hidden" id="hnStep3"><div class="step-title"><span class="step-num">3</span>Identificação da haste</div><input id="hnId" type="text" maxlength="14" autocomplete="off" autocapitalize="characters" placeholder="Ex.: 1126-S-A-7" aria-label="Identificação da haste"><p class="note" id="hnIdHint"></p></div>
+<div class="step hidden" id="hnStep4"><div class="step-title"><span class="step-num">4</span>Máquina onde vai entrar</div><div id="hnRigChoices" class="choices"></div><p class="note">Só aparecem as máquinas com vaga.</p></div>
+<div class="step hidden" id="hnStep5"><div class="step-title"><span class="step-num">5</span>Horímetro do martelo (entrada)</div><input id="hnHours" type="text" inputmode="numeric" autocomplete="off" placeholder="Ex.: 1595,5" aria-label="Horímetro de entrada"><p class="note" id="hnHoursHint"></p></div>
+<div class="step hidden" id="hnStep6"><div class="step-title"><span class="step-num">6</span>Modelo e lote</div><label>Modelo</label><input id="hnModel" type="text" maxlength="20" autocomplete="off" value="T-45"><label>Lote (opcional)</label><input id="hnLot" type="text" maxlength="30" autocomplete="off"></div>
+<p class="note hidden" id="hnSummary" style="font-size:26px;font-weight:700;color:var(--ink)"></p>
+<button class="primary hidden" id="hnSave" type="button">Cadastrar haste</button>
+</div>
+<div id="hnMsg" class="message" aria-live="polite"></div>
+</section>
+
 <section id="hastes" class="card hidden">
 <div id="hMain">
-<h2>Hastes de perfuração</h2>
-<p class="note">Posição 1 = a mais perto do bit.</p>
-<div id="hAvail" class="avail-box hidden"></div>
+<h2>Hastes por máquina</h2>
+<p class="note">Posição 1 = a mais perto do bit. Toque em uma haste para mudar de máquina ou dar fim ou perda.</p>
 <div id="hRigs"></div>
 <div id="hErr" class="message err"></div>
-<div class="toolbar"><button class="secondary" type="button" data-act="goHist">Histórico de hastes</button><button class="secondary" type="button" data-act="csv">Exportar CSV de hastes</button></div>
 <div id="hMsg" class="message ok" aria-live="polite"></div>
 </div>
-<div id="hWiz" class="hidden">
-<button type="button" class="secondary" data-act="wizBack" style="margin-bottom:14px">← Voltar</button>
-<h2 id="wTitle">Trocar hastes</h2>
-<div class="step current" id="wStep1"><div class="step-title"><span class="step-num">1</span>Máquina</div><div id="wRigChoices" class="choices"></div></div>
-<div class="step hidden" id="wStep2"><div class="step-title"><span class="step-num">2</span>Data da troca</div><input id="wDate" class="date-btn" readonly inputmode="none" placeholder="Toque para escolher a data" aria-label="Data da troca"></div>
-<div class="step hidden" id="wStep3"><div class="step-title"><span class="step-num">3</span>Horímetro do martelo</div><input id="wHours" type="text" inputmode="numeric" autocomplete="off" placeholder="Ex.: 1595,5" aria-label="Horímetro do martelo"><p class="note" id="wHoursHint"></p></div>
-<div class="step hidden" id="wStep4"><div class="step-title"><span class="step-num">4</span>Hastes que saem</div><p class="note" id="wLeaveHint"></p><div id="wLeaveChoices" class="choices"></div><div id="wLeaveDetails"></div>
-<div id="wDeathBox" class="hidden"><label>Bancada</label><input id="wBench" type="text" maxlength="20" autocomplete="off" autocapitalize="characters" placeholder="Ex.: R2A1"><label>Operador</label><div id="wOperChoices" class="choices"></div></div>
-<label>Observação (opcional)</label><input id="wObs" type="text" maxlength="120" autocomplete="off"></div>
-<div class="step hidden" id="wStep5"><div class="step-title"><span class="step-num">5</span>Hastes que entram</div><p class="note" id="wNeed"></p>
-<div class="sub">Hastes disponíveis (já usadas, fora de máquina)</div><div id="wAvailChoices" class="choices"></div>
-<div class="sub">Hastes novas: marca</div><div id="wBrandChoices" class="choices"></div>
-<div class="sub">Quantidade de hastes novas</div><div class="stepper"><button type="button" class="secondary" data-act="qty" data-d="-1" aria-label="Menos">−</button><span class="qty" id="wQty">0</span><button type="button" class="secondary" data-act="qty" data-d="1" aria-label="Mais">+</button></div>
-<p class="note" id="wSlots"></p>
-<details class="adj"><summary>Ajustar modelo, lote e código</summary>
-<label>Modelo</label><input id="wModel" type="text" maxlength="20" autocomplete="off" value="T-45">
-<label>Lote (opcional)</label><input id="wLot" type="text" maxlength="30" autocomplete="off">
-<label>Mês e ano do jogo (MMAA)</label><input id="wMmaa" type="text" inputmode="numeric" maxlength="4" autocomplete="off" placeholder="Ex.: 1126">
-<label>Letra do jogo</label><input id="wLetter" type="text" maxlength="1" autocomplete="off" autocapitalize="characters" placeholder="Ex.: A">
-<label>Número da primeira haste nova</label><input id="wFirst" type="text" inputmode="numeric" maxlength="3" autocomplete="off" placeholder="Ex.: 1">
-</details>
-<label class="checkline hidden" id="wFewerLine"><input id="wFewer" type="checkbox"><span><strong>Deixar a máquina com menos de 4 hastes</strong><br><span class="note">As que faltam entram em uma troca posterior.</span></span></label></div>
-<div class="step hidden" id="wStep6"><div class="step-title"><span class="step-num">6</span>Confira a nova ordem</div><div id="wOrder"></div></div>
-<button class="primary hidden" id="wSave" type="button">Salvar troca</button>
-<div id="wMsg" class="message err" aria-live="polite"></div>
+<div id="hAct" class="hidden">
+<button type="button" class="secondary" data-act="aBack" style="margin-bottom:14px">← Voltar</button>
+<div id="aInfo" class="hinfo"></div>
+<div class="step current" id="aStep1"><div class="step-title"><span class="step-num">1</span>O que aconteceu?</div><div id="aKindChoices" class="choices"></div></div>
+<div class="step hidden" id="aStep2"><div class="step-title"><span class="step-num">2</span><span id="aT2"></span></div><div id="aChoices2" class="choices"></div><p class="note" id="aN2"></p></div>
+<div class="step hidden" id="aStep3"><div class="step-title"><span class="step-num">3</span><span id="aT3">Data</span></div><input id="aDate" class="date-btn" readonly inputmode="none" placeholder="Toque para escolher a data" aria-label="Data"></div>
+<div class="step hidden" id="aStep4"><div class="step-title"><span class="step-num">4</span><span id="aT4"></span></div><input id="aHoursOut" type="text" inputmode="numeric" autocomplete="off" placeholder="Ex.: 1620,3" aria-label="Horímetro de saída"><p class="note" id="aH4"></p></div>
+<div class="step hidden" id="aStep5"><div class="step-title"><span class="step-num">5</span><span id="aT5"></span></div>
+<div id="aMoveBox" class="hidden"><input id="aHoursIn" type="text" inputmode="numeric" autocomplete="off" placeholder="Ex.: 560,0" aria-label="Horímetro de entrada na nova máquina"><p class="note" id="aH5"></p></div>
+<div id="aEndBox" class="hidden"><label>Bancada</label><input id="aBench" type="text" maxlength="20" autocomplete="off" autocapitalize="characters" placeholder="Ex.: R2A1"><label>Operador</label><div id="aOperChoices" class="choices"></div></div></div>
+<button class="primary hidden" id="aSave" type="button">Confirmar</button>
+<div id="aMsg" class="message err" aria-live="polite"></div>
+<button type="button" class="secondary" id="aUndo" data-act="aUndo" style="width:100%;margin-top:18px"></button>
 </div>
-<div id="hHist" class="hidden">
-<button type="button" class="secondary" data-act="histBack" style="margin-bottom:14px">← Voltar</button>
+</section>
+
+<section id="hhist" class="card hidden">
 <h2>Histórico de hastes</h2>
 <label>Pesquisar pelo código</label><input id="hSearch" type="text" autocomplete="off" autocapitalize="characters" placeholder="Ex.: 1126-S-A-7">
 <div id="hFilter" class="choices" style="margin:14px 0"></div>
 <div id="hList"></div>
-</div>
+<div class="toolbar" style="margin-top:14px"><button class="secondary" type="button" data-act="csv">Exportar CSV de hastes</button></div>
 </section>
 
 </main>
@@ -260,7 +259,7 @@ function fillSelect(sel,items,placeholder,current){const old=current!==undefined
 function fillListSelects(currentRig){fillSelect($('marca'),db.lists.brands,'Selecione a marca');fillSelect($('perfuratriz'),db.lists.rigs,'Selecione a perfuratriz',currentRig);renderChoices('marca','marcaChoices');renderChoices('perfuratriz','rigChoices')}
 const BACKUP_KEY='controleAfiação_ultimoBackup';
 function markBackup(){try{localStorage.setItem(BACKUP_KEY,new Date().toISOString())}catch(e){}updateBackupInfo()}
-function updateBackupInfo(){let last=null;try{last=localStorage.getItem(BACKUP_KEY)}catch(e){}const d=last?new Date(last):null,days=d?Math.floor((Date.now()-d.getTime())/86400000):null;const info=document.getElementById('backupInfo');if(info)info.textContent=d?`Último backup: ${d.toLocaleDateString('pt-BR')}.`:'Nenhum backup feito ainda.';const banner=document.getElementById('backupBanner');if(!banner)return;const overdue=(db.bits.length>0||db.hastes.length>0)&&(d===null||days>=7);banner.classList.toggle('hidden',!overdue);document.getElementById('backupBannerText').textContent=d===null?'Você ainda não fez backup dos dados.':`Último backup há ${days} dias.`}
+function updateBackupInfo(){let last=null;try{last=localStorage.getItem(BACKUP_KEY)}catch(e){}const d=last?new Date(last):null,days=d?Math.floor((Date.now()-d.getTime())/86400000):null;const info=document.getElementById('backupInfo');if(info)info.textContent=d?`Último backup: ${d.toLocaleDateString('pt-BR')}.`:'Nenhum backup feito ainda.';const banner=document.getElementById('backupBanner');if(!banner)return;const overdue=(db.bits.length>0||db.hs.length>0)&&(d===null||days>=7);banner.classList.toggle('hidden',!overdue);document.getElementById('backupBannerText').textContent=d===null?'Você ainda não fez backup dos dados.':`Último backup há ${days} dias.`}
 function todayStr(){const d=new Date(),p=n=>String(n).padStart(2,'0');return `${d.getFullYear()}-${p(d.getMonth()+1)}-${p(d.getDate())}`}
 function persist(){localStorage.setItem(KEY,JSON.stringify(db))}
 function renderChoices(selId,boxId){const sel=$(selId),box=$(boxId);box.innerHTML='';[...sel.options].filter(o=>o.value).forEach(o=>{const b=document.createElement('button');b.type='button';b.className='choice';b.textContent=o.textContent;b.dataset.value=o.value;b.addEventListener('click',()=>{sel.value=o.value;sel.dispatchEvent(new Event('change'))});box.append(b)});syncChoices()}
@@ -301,23 +300,23 @@ $('calPrev').addEventListener('click',()=>shiftMonth(-1));$('calNext').addEventL
 $('calToday').addEventListener('click',()=>pickDate(todayStr()));$('calCancel').addEventListener('click',closeCalendar);
 $('calModal').addEventListener('click',e=>{if(e.target===$('calModal'))closeCalendar()});
 document.addEventListener('keydown',e=>{if(e.key==='Escape'&&!$('calModal').classList.contains('hidden'))closeCalendar()});
-// ===== Hastes de perfuração: dados e cálculos =====
+// ===== Hastes de perfuração (v2): lançamentos individuais =====
 const H_NOMEMARCA={S:'Sandvik',A:'Alta Performance'};
 const H_FORN={S:'SANDVIK',A:'ALTA PERFORMANCE'};
 const H_CAUSAS={fim:['Gastou na rosca','Gastou na luva','Trincou na rosca','Trincou no meio','Trincou na luva','Quebrou na rosca','Quebrou no meio','Quebrou na luva','Empenou'],perda:['Travou','Ficou na mina']};
-const H_SAIDA={fim:'Fim',perda:'Perda',outra:'Vai para outra máquina'};
 const H_OPERADORES=['Alessandro','Anderson','Raul','Waldir'];
-function ensureHastes(){if(!Array.isArray(db.hastes))db.hastes=[];if(!Array.isArray(db.swaps))db.swaps=[];ensureLists();if(!Array.isArray(db.lists.operators))db.lists.operators=[...H_OPERADORES]}
+function ensureHastes(){if(!Array.isArray(db.hs))db.hs=[];if(!Array.isArray(db.he))db.he=[];ensureLists();if(!Array.isArray(db.lists.operators))db.lists.operators=[...H_OPERADORES]}
 ensureHastes();
 const hEsc=s=>String(s??'').replace(/[&<>"']/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]));
 const hCode=h=>`${h.mmaa}-${h.brand}-${h.letter}-${h.order}`;
 const hJogo=h=>`${h.mmaa}-${h.brand}-${h.letter}`;
 const hNum=(v,d)=>v===null||v===undefined||v===''||!Number.isFinite(Number(v))?'':Number(v).toFixed(d).replace('.',',');
 const hHoras=v=>v===null||v===undefined||v===''||!Number.isFinite(Number(v))?'':String(Math.round(Number(v)*10)/10).replace('.',',');
-function hSortSwaps(list){return [...list].sort((a,b)=>String(a.date).localeCompare(String(b.date))||(a.seq||0)-(b.seq||0))}
-// Metros furados pela máquina depois do dia de entrada e até o dia de saída (o dia da troca conta para quem saiu).
-function hMetersSum(rig,from,to){let t=0;db.sharpenings.forEach(r=>{if(r.rig===rig&&r.date>from&&(!to||r.date<=to))t+=Number(r.meters)||0});return Math.round(t*100)/100}
-// Sugere jogo (letra) e ordem para hastes novas: a ordem corre por marca e mês; cada jogo tem em geral 15 hastes.
+function hSortEv(list){return [...list].sort((a,b)=>String(a.date).localeCompare(String(b.date))||(a.seq||0)-(b.seq||0))}
+// Cada haste fura 1/4 do que a máquina furou no dia (4 hastes dividem a metragem).
+// O dia da entrada não conta para quem entra; o dia da saída conta para quem sai.
+function hMetersSum(rig,from,to){let t=0;db.sharpenings.forEach(r=>{if(r.rig===rig&&r.date>from&&(!to||r.date<=to))t+=Number(r.meters)||0});return Math.round(t/4*100)/100}
+// Sugere o próximo código: a ordem corre por marca e mês; cada jogo (letra) tem em geral 15 hastes.
 function hNextSlots(brand,mmaa,qty,pool,ovLetter,ovOrder){
  const same=pool.filter(h=>h.brand===brand&&h.mmaa===mmaa);
  const maxOrder=same.reduce((m,h)=>Math.max(m,h.order),0),last=same.find(h=>h.order===maxOrder);
@@ -326,33 +325,44 @@ function hNextSlots(brand,mmaa,qty,pool,ovLetter,ovOrder){
  for(let i=0;i<qty;i++){if(count>=15){letter=String.fromCharCode(letter.charCodeAt(0)+1);count=same.filter(h=>h.letter===letter).length}order++;out.push({brand,mmaa,letter,order});count++}
  return out;
 }
-// Reproduz todas as trocas em ordem e devolve a situação de cada máquina, as passagens de cada haste e os erros de consistência.
-function hSimulate(swaps,hastes){
- hastes=hastes||db.hastes;
- const errors=[],state={},lastHours={},stints=[],open={},dead=new Set(),byId=new Map(hastes.map(h=>[h.hid,h]));
- const nm=id=>byId.get(id)?hCode(byId.get(id)):'?';
- hSortSwaps(swaps).forEach(sw=>{
-  const rig=sw.rig,prev=state[rig]||[],order=sw.order||[],removed=sw.removed||[],rids=removed.map(r=>r.hid),tag=`${rig} em ${formatDate(sw.date)}`;
-  if(!(db.lists.rigs||[]).includes(rig))errors.push(`${tag}: máquina inválida.`);
-  if(order.length>4)errors.push(`${tag}: a máquina não pode ter mais de 4 hastes.`);
-  if(new Set(order).size!==order.length)errors.push(`${tag}: haste repetida na ordem.`);
-  prev.forEach(id=>{if(!order.includes(id)&&!rids.includes(id))errors.push(`${tag}: a haste ${nm(id)} saiu sem informar o motivo.`)});
-  rids.forEach(id=>{if(!prev.includes(id)||order.includes(id))errors.push(`${tag}: a haste ${nm(id)} não pode sair.`)});
-  if(lastHours[rig]!==undefined&&sw.hours<lastHours[rig])errors.push(`${tag}: o horímetro (${hHoras(sw.hours)}) é menor que o da troca anterior (${hHoras(lastHours[rig])}).`);
-  removed.forEach(r=>{const st=open[r.hid];if(!st||st.rig!==rig)return;Object.assign(st,{endDate:sw.date,endHours:sw.hours,endPos:prev.indexOf(r.hid)+1,outcome:r.outcome,cause:r.cause||'',bench:sw.bench||'',operator:sw.operator||'',obs:sw.obs||''});delete open[r.hid];if(r.outcome==='fim'||r.outcome==='perda')dead.add(r.hid)});
-  order.forEach((id,i)=>{
-   if(prev.includes(id)){if(open[id])open[id].positions.push({date:sw.date,pos:i+1});return}
-   if(!byId.has(id)){errors.push(`${tag}: haste desconhecida na ordem.`);return}
-   if(open[id])errors.push(`${tag}: a haste ${nm(id)} ainda está na ${open[id].rig}. Retire-a de lá primeiro, escolhendo "Vai para outra máquina".`);
-   else if(dead.has(id))errors.push(`${tag}: a haste ${nm(id)} já foi encerrada (Fim ou Perda).`);
-   const st={hid:id,rig,startDate:sw.date,startHours:sw.hours,startPos:i+1,positions:[{date:sw.date,pos:i+1}],endDate:null,endHours:null,endPos:null,outcome:null,cause:'',bench:'',operator:'',obs:''};
-   stints.push(st);open[id]=st;
-  });
-  state[rig]=[...order];lastHours[rig]=sw.hours;
+// Reproduz os lançamentos em ordem. A posição na máquina é a ordem de entrada; quando uma haste sai, as de trás avançam.
+// Lançamentos: in {hid,rig,date,hours} | move {hid,from,to,date,hoursOut,hoursIn} | end {hid,rig,date,hours,kind,cause,bench,operator}
+function hReplay(events,hastes){
+ hastes=hastes||db.hs;
+ const errors=[],order={},lastHours={},snap={},stints=[],open={},dead=new Set(),byId=new Map(hastes.map(h=>[h.hid,h]));
+ const nm=id=>byId.has(id)?hCode(byId.get(id)):'?',ord=r=>order[r]||(order[r]=[]);
+ const hours=(rig,v,tag)=>{if(lastHours[rig]!==undefined&&v<lastHours[rig])errors.push(`${tag}: o horímetro (${hHoras(v)}) é menor que o último da ${rig} (${hHoras(lastHours[rig])}).`);lastHours[rig]=v};
+ const touch=(rig,date)=>{if(!snap[rig]||snap[rig].date!==date)snap[rig]={date,order:[...ord(rig)]}};
+ const enter=(rig,id,date,h)=>{ord(rig).push(id);const st={hid:id,rig,startDate:date,startHours:h,startPos:ord(rig).length,endDate:null,endHours:null,endPos:null,end:null,cause:'',bench:'',operator:''};stints.push(st);open[id]=st};
+ const leave=(id,date,h,end,ev)=>{const st=open[id],o=ord(st.rig),k=snap[st.rig].order.indexOf(id);st.endPos=(k>=0?k:o.indexOf(id))+1;o.splice(o.indexOf(id),1);Object.assign(st,{endDate:date,endHours:h,end});if(end!=='move'){st.cause=ev.cause||'';st.bench=ev.bench||'';st.operator=ev.operator||'';dead.add(id)}delete open[id]};
+ hSortEv(events).forEach(ev=>{
+  const tag=`${nm(ev.hid)} em ${formatDate(ev.date)}`;
+  if(!byId.has(ev.hid)){errors.push(`${tag}: haste desconhecida.`);return}
+  if(ev.type==='in'){
+   if(!(db.lists.rigs||[]).includes(ev.rig)){errors.push(`${tag}: máquina inválida.`);return}
+   if(stints.some(s=>s.hid===ev.hid)){errors.push(`${tag}: a haste já foi lançada.`);return}
+   touch(ev.rig,ev.date);
+   if(ord(ev.rig).length>=4){errors.push(`${tag}: a ${ev.rig} já tem 4 hastes.`);return}
+   hours(ev.rig,ev.hours,tag);enter(ev.rig,ev.hid,ev.date,ev.hours);
+  }else if(ev.type==='move'){
+   const st=open[ev.hid];
+   if(!st||st.rig!==ev.from){errors.push(`${tag}: a haste não está na ${ev.from}.`);return}
+   if(ev.to===ev.from||!(db.lists.rigs||[]).includes(ev.to)){errors.push(`${tag}: máquina de destino inválida.`);return}
+   touch(ev.from,ev.date);touch(ev.to,ev.date);
+   if(ord(ev.to).length>=4){errors.push(`${tag}: a ${ev.to} já tem 4 hastes.`);return}
+   if(ev.date<st.startDate)errors.push(`${tag}: a data é anterior à entrada da haste.`);
+   hours(ev.from,ev.hoursOut,tag);leave(ev.hid,ev.date,ev.hoursOut,'move',ev);hours(ev.to,ev.hoursIn,tag);enter(ev.to,ev.hid,ev.date,ev.hoursIn);
+  }else if(ev.type==='end'){
+   const st=open[ev.hid];
+   if(!st||st.rig!==ev.rig){errors.push(`${tag}: a haste não está na ${ev.rig}.`);return}
+   touch(ev.rig,ev.date);
+   if(ev.date<st.startDate)errors.push(`${tag}: a data é anterior à entrada da haste.`);
+   hours(ev.rig,ev.hours,tag);leave(ev.hid,ev.date,ev.hours,ev.kind,ev);
+  }
  });
- return {errors,state,stints,open,dead,lastHours};
+ return {errors,order,stints,open,dead,lastHours};
 }
-function hSim(){return hSimulate(db.swaps)}
+function hSim(){return hReplay(db.he)}
 function hInfo(h,sim){
  const sts=sim.stints.filter(s=>s.hid===h.hid);if(!sts.length)return null;
  sts.forEach(s=>{s.meters=hMetersSum(s.rig,s.startDate,s.endDate);s.hours=s.endDate!==null&&s.endHours!==null?Math.round((s.endHours-s.startHours)*10)/10:null});
@@ -360,19 +370,18 @@ function hInfo(h,sim){
  sts.forEach(s=>{perRig[s.rig]=(perRig[s.rig]||0)+s.meters});
  let main=last.rig,best=-1;sts.forEach(s=>{if(perRig[s.rig]>=best){best=perRig[s.rig];main=s.rig}});
  const total=Math.round(Object.values(perRig).reduce((a,b)=>a+b,0)*100)/100;
- let status='Utilizando',cause='',bench='',operator='',obs='';
- if(!open){if(last.outcome==='fim')status='Fim';else if(last.outcome==='perda')status='Perda';if(status!=='Utilizando'){cause=last.cause;bench=last.bench;operator=last.operator;obs=last.obs}}
+ const status=open?'Utilizando':last.end==='perda'?'Perda':'Fim';
  const ms=sts.filter(s=>s.rig===main),lm=ms[ms.length-1];
- return {h,code:hCode(h),sts,open,last,perRig,main,total,status,cause,bench,operator,obs,
-  entry:sts[0].startDate,exit:(!open&&status!=='Utilizando')?last.endDate:'',
+ return {h,code:hCode(h),sts,open,last,perRig,main,total,status,
+  cause:open?'':last.cause,bench:open?'':last.bench,operator:open?'':last.operator,
+  entry:sts[0].startDate,exit:open?'':last.endDate,
   hEntry:ms[0].startHours,hExit:lm.endDate!==null?lm.endHours:null,
   hFinal:open?null:Math.round(sts.reduce((a,s)=>a+(s.hours||0),0)*10)/10,
-  pos:open?open.positions[open.positions.length-1].pos:(status!=='Utilizando'?last.endPos:0),
-  inRig:open?open.rig:'',available:!open&&status==='Utilizando',
-  path:sts.map(s=>s.rig).filter((r,i,a)=>a.indexOf(r)===i)};
+  pos:open?(sim.order[open.rig]||[]).indexOf(h.hid)+1:last.endPos,
+  inRig:open?open.rig:'',path:sts.map(s=>s.rig).filter((r,i,a)=>a.indexOf(r)===i)};
 }
-function hInfos(sim){sim=sim||hSim();return db.hastes.map(h=>hInfo(h,sim)).filter(Boolean)}
-function hObsText(i){const p=[];if(i.h.lot)p.push('Lote '+i.h.lot);if(i.path.length>1)p.push('Passou por '+i.path.map(r=>`${r} (${hNum(i.perRig[r],2)} m)`).join(' > '));if(i.obs)p.push(i.obs);return p.join('; ')}
+function hInfos(sim){sim=sim||hSim();return db.hs.map(h=>hInfo(h,sim)).filter(Boolean)}
+function hObsText(i){const p=[];if(i.h.lot)p.push('Lote '+i.h.lot);if(i.path.length>1)p.push('Passou por '+i.path.map(r=>`${r} (${hNum(i.perRig[r],2)} m)`).join(' > '));return p.join('; ')}
 function numVal(id){return $(id).value.replace(',','.')}
 function fmtNum(v,dec){return v===null||v===undefined||v===''||!Number.isFinite(Number(v))?'':Number(v).toFixed(dec).replace('.',',')}
 // Campo numérico em que os dígitos entram da direita para a esquerda; a vírgula já fica no lugar.
@@ -406,7 +415,7 @@ function calculateWear(bit){
  }
  return map;
 }
-function showTab(tab){document.querySelectorAll('.tab').forEach(b=>b.classList.toggle('active',b.dataset.tab===tab));['novo','afiacao','historico','hastes'].forEach(id=>$(id).classList.toggle('hidden',id!==tab));if(tab==='hastes'){hShow('hMain');renderHastes()}if(tab==='afiacao')refreshSelect();if(tab==='historico')renderHistory()}
+function showTab(tab){document.querySelectorAll('.tab').forEach(b=>b.classList.toggle('active',b.dataset.tab===tab));['novo','afiacao','historico','hnova','hastes','hhist'].forEach(id=>$(id).classList.toggle('hidden',id!==tab));if(tab==='hnova')hnRefresh(false);if(tab==='hastes')hShowMain();if(tab==='hhist')hRenderHist();if(tab==='afiacao')refreshSelect();if(tab==='historico')renderHistory()}
 document.querySelectorAll('.tab').forEach(b=>b.addEventListener('click',()=>showTab(b.dataset.tab)));
 function refreshSelect(includeInactiveId=null){
  const s=$('bitSelect'),old=s.value,q=$('bitBusca').value.replace(/[\s-]/g,'').toUpperCase();
@@ -649,7 +658,7 @@ async function download(name,content,type){
 async function doBackup(){const ok=await download('backup-controle-afiacao.json',JSON.stringify(db,null,2),'application/json');if(ok!==false)markBackup()}
 $('backup').addEventListener('click',doBackup);$('backupNow').addEventListener('click',doBackup);
 $('restoreBtn').addEventListener('click',()=>$('restoreFile').click());
-$('restoreFile').addEventListener('change',async e=>{const f=e.target.files[0];if(!f)return;try{const data=JSON.parse(await f.text());if(!Array.isArray(data.bits)||!Array.isArray(data.sharpenings))throw Error();if(!confirm('Restaurar substituirá os dados atuais deste tablet. Deseja continuar?'))return;db=data;ensureLists();ensureHastes();stripBitHyphens(db);db.bits.forEach(b=>{if(b.active===undefined)b.active=true});db.sharpenings.forEach(r=>{if(!r.rid)r.rid=uid();if(r.status===undefined)r.status='afiado';if(r.status==='inutilizado')r.status='quebrou'});db.bits.forEach(b=>syncBitActivity(b.id));persist();fillListSelects();markBackup();updatePreview();refreshSelect();renderHistory();renderHastes();alert('Backup restaurado.')}catch(err){alert('Arquivo de backup inválido.')}e.target.value=''});
+$('restoreFile').addEventListener('change',async e=>{const f=e.target.files[0];if(!f)return;try{const data=JSON.parse(await f.text());if(!Array.isArray(data.bits)||!Array.isArray(data.sharpenings))throw Error();if(!confirm('Restaurar substituirá os dados atuais deste tablet. Deseja continuar?'))return;db=data;ensureLists();ensureHastes();stripBitHyphens(db);db.bits.forEach(b=>{if(b.active===undefined)b.active=true});db.sharpenings.forEach(r=>{if(!r.rid)r.rid=uid();if(r.status===undefined)r.status='afiado';if(r.status==='inutilizado')r.status='quebrou'});db.bits.forEach(b=>syncBitActivity(b.id));persist();fillListSelects();markBackup();updatePreview();refreshSelect();renderHistory();renderHastes();hRenderHist();hnRefresh(false);alert('Backup restaurado.')}catch(err){alert('Arquivo de backup inválido.')}e.target.value=''});
 $('exportCsv').addEventListener('click',()=>{
  if(!db.bits.length){alert('Nenhum bit cadastrado para exportar.');return}
  const us=d=>{if(!d)return'';const [y,m,dd]=d.split('-');return `${m}/${dd}/${y}`};
@@ -665,117 +674,120 @@ $('exportCsv').addEventListener('click',()=>{
   row[0]=first?us(first.date):fromIso(b.createdAt);row[1]=m?m[1]:'';row[2]=b.id;row[4]=brand;row[7]=fmtNum(meters,2);row[8]=formatDiameter(b.initialDiameter);row[9]=formatDiameter(current);row[11]=String(sharpenings);row[15]=status;row[21]=status==='Utilizando'?'':us(last.date);
   return row});
  download('controle-afiacao.csv',rows.map(r=>r.map(cell).join(';')).join('\r\n'),'text/csv;charset=utf-8')});
-// ===== Hastes de perfuração: telas =====
-const HW={rig:'',date:'',leave:[],out:{},oper:'',avail:[],brand:'S',qty:0,fewer:false,newIds:[],order:null,pick:null,sim:null};
+// ===== Hastes (v2): telas =====
+const HN={brand:'',date:'',rig:'',idEdited:false};
+const AC={hid:'',kind:'',dest:'',cause:'',date:'',oper:''};
 const HH={filter:'Todas',open:new Set()};
-function hShow(v){['hMain','hWiz','hHist'].forEach(id=>$(id).classList.toggle('hidden',id!==v))}
-const hById=id=>db.hastes.find(h=>h.hid===id);
-const hRigNow=()=>(HW.sim&&HW.sim.state[HW.rig])||[];
-const hFmtDM=iso=>iso?formatDate(iso).slice(0,5):'—';
+const hById=id=>db.hs.find(h=>h.hid===id);
 const hMmaaOf=iso=>iso?iso.slice(5,7)+iso.slice(2,4):'';
-function hPosBox(n,code,meters,extra){return code?`<div class="pos-box${extra||''}"><div class="pos-n">Posição ${n}</div><div class="pos-code">${hEsc(code)}</div><div class="pos-m">${hEsc(meters)}</div></div>`:`<div class="pos-box empty"><div class="pos-n">Posição ${n}</div><div class="pos-code">—</div><div class="pos-m">vazia</div></div>`}
+const hFmtDM=iso=>iso?formatDate(iso).slice(0,5):'—';
+const hNextSeq=()=>db.he.reduce((m,e)=>Math.max(m,e.seq||0),0)+1;
+const hFree=(sim,rig)=>4-((sim.order[rig]||[]).length);
+const hFreeRigs=sim=>db.lists.rigs.filter(r=>hFree(sim,r)>0);
+function hLastDate(rig){let d='';db.he.forEach(e=>{if((e.rig===rig||e.from===rig||e.to===rig)&&e.date>d)d=e.date});return d}
+function hNewErrors(events,hastes){const before=new Set(hReplay(db.he).errors);return hReplay(events,hastes).errors.filter(e=>!before.has(e))}
+function hChoice(act,v,label,on,extra){return `<button type="button" class="choice${on?' on':''}" data-act="${act}" data-v="${hEsc(v)}"${extra||''}>${hEsc(label)}</button>`}
+// ---------- Haste nova ----------
+function hnReset(){Object.assign(HN,{brand:'',date:'',rig:'',idEdited:false});['hnHours','hnId','hnLot'].forEach(i=>$(i).value='');$('hnModel').value='T-45';$('hnDate').value='';$('hnDate').dataset.iso=''}
+function hnParse(){const v=$('hnId').value.replace(/\s/g,'').toUpperCase(),m=/^(\d{2})(\d{2})-([SA])-([A-Z])-(\d{1,3})$/.exec(v);if(!m||+m[1]<1||+m[1]>12)return null;return {mmaa:m[1]+m[2],brand:m[3],letter:m[4],order:Number(m[5])}}
+function hnIdError(){const p=hnParse();if(!p)return 'Use o formato MMAA-Marca-Jogo-Número, por exemplo 1126-S-A-7.';if(p.brand!==HN.brand)return `A marca do código (${p.brand}) não confere com a marca escolhida.`;if(db.hs.some(h=>hCode(h)===hCode(p)))return `Já existe a haste ${hCode(p)}.`;return ''}
+function hnRefresh(scroll){
+ const sim=hSim(),free=hFreeRigs(sim);
+ $('hnBlocked').classList.toggle('hidden',free.length>0);$('hnForm').classList.toggle('hidden',!free.length);
+ if(HN.rig&&!free.includes(HN.rig))HN.rig='';
+ if(!HN.idEdited&&HN.brand&&HN.date){const s=hNextSlots(HN.brand,hMmaaOf(HN.date),1,db.hs,null,null)[0];$('hnId').value=hCode(s)}
+ $('hnBrandChoices').innerHTML=Object.keys(H_NOMEMARCA).map(b=>hChoice('hnbrand',b,H_NOMEMARCA[b],HN.brand===b)).join('');
+ $('hnRigChoices').innerHTML=free.map(r=>hChoice('hnrig',r,`${r} · ${hFree(sim,r)} vaga${hFree(sim,r)>1?'s':''}`,HN.rig===r,` data-r="${hEsc(r)}"`)).join('');
+ const err=$('hnId').value.trim()?hnIdError():'';
+ $('hnIdHint').textContent=err||(HN.idEdited?'':'Código sugerido automaticamente. Confira e corrija se for preciso.');
+ const lh=HN.rig?sim.lastHours[HN.rig]:undefined;$('hnHoursHint').textContent=lh!==undefined?`Último horímetro da ${HN.rig}: ${hHoras(lh)}`:'';
+ applySteps([['hnStep1',()=>!!HN.brand],['hnStep2',()=>!!HN.date],['hnStep3',()=>$('hnId').value.trim()!==''&&!hnIdError()],['hnStep4',()=>!!HN.rig],['hnStep5',()=>Number(numVal('hnHours'))>0],['hnStep6',()=>$('hnModel').value.trim()!=='']],'hnSave',scroll);
+ const ready=!$('hnSave').classList.contains('hidden');$('hnSummary').classList.toggle('hidden',!ready);
+ if(ready)$('hnSummary').textContent=`Cadastrar ${$('hnId').value.trim().toUpperCase()} na ${HN.rig}, posição ${(sim.order[HN.rig]||[]).length+1}, entrada em ${formatDate(HN.date)}.`;
+}
+function hnSave(){
+ const fail=m=>{$('hnMsg').textContent=m;$('hnMsg').className='message err'},sim=hSim(),p=hnParse(),err=hnIdError();
+ if(err)return fail(err);
+ const rig=HN.rig,date=HN.date,hours=Number(numVal('hnHours'));
+ if(hFree(sim,rig)<=0)return fail(`A ${rig} não tem vaga.`);
+ if(date>todayStr())return fail('A data não pode ser futura.');
+ const ld=hLastDate(rig);if(ld&&date<ld)return fail(`A ${rig} já tem lançamento em ${formatDate(ld)}. Lance em ordem de data.`);
+ const lh=sim.lastHours[rig];if(lh!==undefined&&hours<lh)return fail(`O horímetro (${hHoras(hours)}) é menor que o último da ${rig} (${hHoras(lh)}).`);
+ const h={hid:uid(),...p,model:$('hnModel').value.trim()||'T-45',lot:$('hnLot').value.trim(),createdAt:new Date().toISOString()};
+ const ev={eid:uid(),seq:hNextSeq(),type:'in',hid:h.hid,rig,date,hours};
+ const novos=hNewErrors([...db.he,ev],[...db.hs,h]);if(novos.length)return fail(novos[0]);
+ db.hs.push(h);db.he.push(ev);persist();
+ const pos=(hSim().order[rig]||[]).indexOf(h.hid)+1;
+ hnReset();hnRefresh(false);$('hnMsg').textContent=`Haste ${hCode(h)} cadastrada na ${rig}, posição ${pos}.`;$('hnMsg').className='message ok';
+}
+// ---------- Hastes por máquina ----------
+function hShowMain(){$('hAct').classList.add('hidden');$('hMain').classList.remove('hidden');renderHastes()}
 function renderHastes(){
- const sim=hSim(),infos=hInfos(sim),byId=Object.fromEntries(infos.map(i=>[i.h.hid,i]));
- const av=infos.filter(i=>i.available);
- $('hAvail').classList.toggle('hidden',!av.length);
- $('hAvail').innerHTML=av.length?`<b>Hastes disponíveis (fora de máquina):</b> ${av.map(i=>hEsc(i.code)).join(', ')}`:'';
+ const sim=hSim(),infos=Object.fromEntries(hInfos(sim).map(i=>[i.h.hid,i]));
  $('hRigs').innerHTML=db.lists.rigs.map(rig=>{
-  const st=sim.state[rig]||[],mine=hSortSwaps(db.swaps.filter(s=>s.rig===rig)),last=mine[mine.length-1];
-  const boxes=[0,1,2,3].map(i=>{const id=st[i],inf=id&&byId[id];return hPosBox(i+1,inf?inf.code:'',inf?`${hNum(inf.total,2)} m`:'')}).join('');
-  return `<div class="rig-card"><div class="rig-head"><div class="rig-name">${hEsc(rig)}</div><div class="meta">${last?`Última troca: ${formatDate(last.date)} · horímetro ${hHoras(last.hours)}`:'Nenhuma troca registrada'}</div></div><div class="pos-grid">${boxes}</div><div class="toolbar"><button class="primary" type="button" style="width:auto;margin:0" data-act="swap" data-rig="${hEsc(rig)}">${st.length?'Trocar hastes':'Montar hastes'}</button>${last?`<button class="secondary" type="button" data-act="undo" data-rig="${hEsc(rig)}">Desfazer última troca</button>`:''}</div></div>`}).join('');
+  const ord=sim.order[rig]||[],free=4-ord.length,lh=sim.lastHours[rig];
+  const boxes=[0,1,2,3].map(i=>{const inf=ord[i]&&infos[ord[i]];return inf?`<button type="button" class="pos-box" data-act="open" data-id="${hEsc(ord[i])}"><div class="pos-n">Posição ${i+1}</div><div class="pos-code">${hEsc(inf.code)}</div><div class="pos-m">${hNum(inf.total,2)} m</div></button>`:`<div class="pos-box empty"><div class="pos-n">Posição ${i+1}</div><div class="pos-code">—</div><div class="pos-m">vaga livre</div></div>`}).join('');
+  return `<div class="rig-card"><div class="rig-head"><div class="rig-name">${hEsc(rig)}</div><div class="meta">${free?`${free} vaga${free>1?'s':''} livre${free>1?'s':''}`:'Completa (4 hastes)'}${lh!==undefined?` · último horímetro ${hHoras(lh)}`:''}</div></div><div class="pos-grid">${boxes}</div></div>`}).join('');
  $('hErr').textContent=sim.errors.length?'Atenção: há inconsistência nos dados. '+sim.errors[0]:'';
 }
-// ---------- troca ----------
-function hwReset(){Object.assign(HW,{rig:'',date:'',leave:[],out:{},oper:'',avail:[],brand:'S',qty:0,fewer:false,newIds:[],order:null,pick:null});['wHours','wBench','wObs','wLot','wMmaa','wLetter','wFirst'].forEach(i=>$(i).value='');$('wModel').value='T-45';$('wFewer').checked=false;$('wDate').value='';$('wDate').dataset.iso='';$('wMsg').textContent=''}
-function hwNewList(){
- if(!HW.qty)return [];
- const mmaa=$('wMmaa').value.replace(/\D/g,'').slice(0,4)||hMmaaOf(HW.date),letter=$('wLetter').value.trim().toUpperCase().slice(0,1)||null,first=parseInt($('wFirst').value,10)||null;
- return hNextSlots(HW.brand,mmaa,HW.qty,db.hastes,letter,first).map((s,i)=>({hid:HW.newIds[i]||(HW.newIds[i]=uid()),...s,model:$('wModel').value.trim()||'T-45',lot:$('wLot').value.trim()}));
+// ---------- Ação sobre uma haste ----------
+function aOpen(hid){
+ Object.assign(AC,{hid,kind:'',dest:'',cause:'',date:'',oper:''});['aHoursOut','aHoursIn','aBench'].forEach(i=>$(i).value='');$('aDate').value='';$('aDate').dataset.iso='';$('aMsg').textContent='';$('hMsg').textContent='';
+ $('hMain').classList.add('hidden');$('hAct').classList.remove('hidden');aRefresh(false);window.scrollTo({top:0})}
+function aRefresh(scroll){
+ const sim=hSim(),h=hById(AC.hid),st=sim.open[AC.hid];
+ if(!h||!st)return hShowMain();
+ const inf=hInfo(h,sim),rig=st.rig,move=AC.kind==='move',end=AC.kind==='fim'||AC.kind==='perda';
+ $('aInfo').innerHTML=`<div class="code">${hEsc(hCode(h))}</div><div class="meta">${hEsc(rig)} · posição ${inf.pos} · ${hNum(inf.total,2)} m · entrou em ${formatDate(inf.entry)}</div>`;
+ $('aKindChoices').innerHTML=[['move','Mudar de máquina'],['fim','Fim'],['perda','Perda']].map(([k,t])=>hChoice('akind',k,t,AC.kind===k)).join('');
+ if(move){const d=db.lists.rigs.filter(r=>r!==rig&&hFree(sim,r)>0);$('aT2').textContent='Máquina de destino';$('aChoices2').innerHTML=d.map(r=>hChoice('adest',r,`${r} · ${hFree(sim,r)} vaga${hFree(sim,r)>1?'s':''}`,AC.dest===r,` data-r="${hEsc(r)}"`)).join('');$('aN2').textContent=d.length?'Só aparecem as máquinas com vaga.':'Nenhuma outra máquina tem vaga. Libere uma vaga primeiro (fim, perda ou mudança de uma haste dela).'}
+ else{$('aT2').textContent=AC.kind==='perda'?'Causa da perda':'Causa do fim';$('aChoices2').innerHTML=end?H_CAUSAS[AC.kind].map(c=>hChoice('acause',c,c,AC.cause===c)).join(''):'';$('aN2').textContent=''}
+ $('aT3').textContent=move?'Data da mudança':AC.kind==='perda'?'Data da perda':AC.kind==='fim'?'Data do fim':'Data';
+ $('aT4').textContent=`Horímetro do martelo (saída da ${rig})`;
+ const lh=sim.lastHours[rig];$('aH4').textContent=lh!==undefined?`Último horímetro da ${rig}: ${hHoras(lh)}`:'';
+ $('aMoveBox').classList.toggle('hidden',!move);$('aEndBox').classList.toggle('hidden',!end);
+ $('aT5').textContent=move?`Horímetro do martelo (entrada na ${AC.dest||'nova máquina'})`:'Bancada e operador';
+ const lh2=AC.dest?sim.lastHours[AC.dest]:undefined;$('aH5').textContent=lh2!==undefined?`Último horímetro da ${AC.dest}: ${hHoras(lh2)}`:'';
+ $('aOperChoices').innerHTML=db.lists.operators.map(o=>hChoice('aoper',o,o,AC.oper===o)).join('');
+ const evs=db.he.filter(e=>e.hid===AC.hid).sort((a,b)=>b.seq-a.seq),le=evs[0];
+ $('aUndo').textContent=le?`Desfazer último lançamento desta haste (${le.type==='in'?'entrada':le.type==='move'?'mudança de máquina':le.kind==='perda'?'perda':'fim'} em ${formatDate(le.date)})`:'';
+ applySteps([['aStep1',()=>!!AC.kind],['aStep2',()=>move?!!AC.dest:!!AC.cause],['aStep3',()=>!!AC.date],['aStep4',()=>Number(numVal('aHoursOut'))>0],['aStep5',()=>move?Number(numVal('aHoursIn'))>0:($('aBench').value.trim()!==''&&!!AC.oper)]],'aSave',scroll);
 }
-const hwNeeded=()=>4-(hRigNow().length-HW.leave.length);
-const hwEntering=()=>HW.avail.length+HW.qty;
-const hwDeaths=()=>HW.leave.filter(id=>HW.out[id]&&(HW.out[id].outcome==='fim'||HW.out[id].outcome==='perda'));
-function hwLeaveDone(){
- if(!HW.rig)return false;const cur=hRigNow();if(!cur.length)return true;
- if(!HW.leave.length&&cur.length>=4)return false;
- if(!HW.leave.every(id=>{const o=HW.out[id];return o&&o.outcome&&(o.outcome==='outra'||o.cause)}))return false;
- return !hwDeaths().length||(!!$('wBench').value.trim()&&!!HW.oper);
-}
-function hwEnterDone(){const n=hwEntering(),need=hwNeeded();return n===need||(HW.fewer&&n<need)}
-function hwLookup(id){return hById(id)||hwNewList().find(h=>h.hid===id)}
-function hwOrder(){
- const rem=hRigNow().filter(id=>!HW.leave.includes(id)),want=[...rem,...HW.avail,...hwNewList().map(h=>h.hid)];
- if(!HW.order||HW.order.length!==want.length||!want.every(id=>HW.order.includes(id)))HW.order=want;
- return HW.order;
-}
-function hwRender(){
- const sim=HW.sim,cur=hRigNow(),infos=Object.fromEntries(hInfos(sim).map(i=>[i.h.hid,i]));
- $('wTitle').textContent=cur.length||!HW.rig?'Trocar hastes':'Montar hastes';
- $('wRigChoices').innerHTML=db.lists.rigs.map(r=>`<button type="button" class="choice${HW.rig===r?' on':''}" data-act="rig" data-v="${hEsc(r)}">${hEsc(r)}</button>`).join('');
- const lh=HW.rig&&sim.lastHours[HW.rig];$('wHoursHint').textContent=lh!==undefined&&lh!==''&&HW.rig?`Último horímetro desta máquina: ${hHoras(lh)}`:'';
- $('wLeaveHint').textContent=cur.length?'Toque nas hastes que saíram da máquina:':'Esta máquina ainda não tem hastes montadas. Siga para escolher as que entram.';
- $('wLeaveChoices').innerHTML=cur.map((id,i)=>`<button type="button" class="choice${HW.leave.includes(id)?' on':''}" data-act="leave" data-id="${hEsc(id)}">${i+1}º · ${hEsc(infos[id]?infos[id].code:'?')}</button>`).join('');
- $('wLeaveDetails').innerHTML=HW.leave.map(id=>{const o=HW.out[id]||{};return `<div class="leave-box"><h4>${hEsc(infos[id]?infos[id].code:'?')}</h4><div class="sub">O que aconteceu?</div><div class="choices">${['fim','perda','outra'].map(k=>`<button type="button" class="choice${o.outcome===k?' on':''}" data-act="outcome" data-id="${hEsc(id)}" data-v="${k}">${H_SAIDA[k]}</button>`).join('')}</div>${o.outcome==='fim'||o.outcome==='perda'?`<div class="sub">Causa</div><div class="choices">${H_CAUSAS[o.outcome].map(c=>`<button type="button" class="choice${o.cause===c?' on':''}" data-act="cause" data-id="${hEsc(id)}" data-v="${hEsc(c)}">${hEsc(c)}</button>`).join('')}</div>`:''}</div>`}).join('');
- $('wDeathBox').classList.toggle('hidden',!hwDeaths().length);
- $('wOperChoices').innerHTML=db.lists.operators.map(o=>`<button type="button" class="choice${HW.oper===o?' on':''}" data-act="oper" data-v="${hEsc(o)}">${hEsc(o)}</button>`).join('');
- const av=Object.values(infos).filter(i=>i.available);
- $('wAvailChoices').innerHTML=av.length?av.map(i=>`<button type="button" class="choice${HW.avail.includes(i.h.hid)?' on':''}" data-act="avail" data-id="${hEsc(i.h.hid)}">${hEsc(i.code)}</button>`).join(''):'<span class="note">Nenhuma haste disponível.</span>';
- $('wBrandChoices').innerHTML=Object.keys(H_NOMEMARCA).map(b=>`<button type="button" class="choice${HW.brand===b?' on':''}" data-act="brand" data-v="${b}">${H_NOMEMARCA[b]}</button>`).join('');
- $('wQty').textContent=HW.qty;
- const need=hwNeeded(),n=hwEntering(),nl=hwNewList();
- $('wNeed').textContent=`Para a máquina ficar com 4 hastes, faltam ${need}. Escolhidas: ${n}.`;
- $('wSlots').textContent=nl.length?'Códigos das hastes novas: '+nl.map(hCode).join(', '):'';
- $('wFewerLine').classList.toggle('hidden',!(n<need));
- if(!(n<need)){$('wFewer').checked=false;HW.fewer=false}
- // ordem
- if(HW.rig&&hwLeaveDone()&&hwEnterDone()){
-  const ord=hwOrder(),nm=id=>{const h=hwLookup(id);return h?hCode(h):'?'},mt=id=>infos[id]?`${hNum(infos[id].total,2)} m`:'nova';
-  const before=[0,1,2,3].map(i=>hPosBox(i+1,cur[i]?nm(cur[i]):'',cur[i]?mt(cur[i]):'')).join('');
-  const after=[0,1,2,3].map(i=>ord[i]?`<button type="button" class="pos-box${HW.pick===i?' sel':''}" data-act="pick" data-i="${i}"><div class="pos-n">Posição ${i+1}</div><div class="pos-code">${hEsc(nm(ord[i]))}</div><div class="pos-m">${hEsc(mt(ord[i]))}</div></button>`:hPosBox(i+1,'','')).join('');
-  $('wOrder').innerHTML=`<div class="sub">Antes (na máquina)</div><div class="pos-grid">${before}</div><div class="arrow">↓</div><div class="sub">Depois: toque em duas hastes para trocar de lugar</div><div class="pos-grid">${after}</div>`;
- }
-}
-function hwRefresh(scroll){
- HW.sim=hSim();hwRender();
- applySteps([['wStep1',()=>!!HW.rig],['wStep2',()=>!!HW.date],['wStep3',()=>Number(numVal('wHours'))>0],['wStep4',hwLeaveDone],['wStep5',hwEnterDone],['wStep6',()=>true]],'wSave',scroll);
-}
-function hwOpen(rig){hwReset();HW.rig=rig;HW.sim=hSim();hShow('hWiz');hwRefresh(true);window.scrollTo({top:0})}
-function hwSave(){
- const sim=hSim(),cur=sim.state[HW.rig]||[],date=HW.date,hours=Number(numVal('wHours')),nl=hwNewList(),order=hwOrder();
- const mine=hSortSwaps(db.swaps.filter(s=>s.rig===HW.rig)),last=mine[mine.length-1];
- const fail=m=>{$('wMsg').textContent=m;$('wMsg').className='message err'};
+function aSave(){
+ const fail=m=>{$('aMsg').textContent=m;$('aMsg').className='message err'},sim=hSim(),st=sim.open[AC.hid],h=hById(AC.hid);if(!st||!h)return;
+ const rig=st.rig,date=AC.date,hOut=Number(numVal('aHoursOut')),move=AC.kind==='move';
  if(date>todayStr())return fail('A data não pode ser futura.');
- if(last&&date<last.date)return fail(`Esta máquina já tem troca em ${formatDate(last.date)}. Lance as trocas em ordem de data.`);
- if(last&&hours<last.hours)return fail(`O horímetro (${hHoras(hours)}) é menor que o da última troca (${hHoras(last.hours)}).`);
- const dup=nl.find(h=>db.hastes.some(x=>hCode(x)===hCode(h))||nl.some(y=>y!==h&&hCode(y)===hCode(h)));
- if(dup)return fail(`Já existe uma haste com o código ${hCode(dup)}. Ajuste o jogo ou o número em "Ajustar modelo, lote e código".`);
- const sw={sid:uid(),seq:db.swaps.reduce((m,s)=>Math.max(m,s.seq||0),0)+1,rig:HW.rig,date,hours,order,removed:HW.leave.map(id=>({hid:id,outcome:HW.out[id].outcome,cause:HW.out[id].cause||''})),bench:hwDeaths().length?$('wBench').value.trim().toUpperCase():'',operator:hwDeaths().length?HW.oper:'',obs:$('wObs').value.trim()};
- const all=[...db.hastes,...nl.map(h=>({...h,createdIn:sw.sid,createdAt:new Date().toISOString()}))];
- const before=new Set(hSimulate(db.swaps).errors),novos=hSimulate([...db.swaps,sw],all).errors.filter(e=>!before.has(e));
- if(novos.length)return fail(novos[0]);
- if(order.length<4&&!confirm(`A máquina ficará com ${order.length} haste(s). Salvar mesmo assim?`))return;
- db.hastes=all;db.swaps.push(sw);persist();
- const rig=HW.rig,txt=order.map((id,i)=>`${i+1}º ${hCode(all.find(h=>h.hid===id))}`).join(' · ');
- hShow('hMain');renderHastes();$('hMsg').textContent=`Troca registrada na ${rig}. Nova ordem: ${txt}`;window.scrollTo({top:0})}
-function hUndo(rig){
- const mine=hSortSwaps(db.swaps.filter(s=>s.rig===rig)),last=mine[mine.length-1];if(!last)return;
- if(!confirm(`Desfazer a troca de ${formatDate(last.date)} da ${rig}? As hastes novas cadastradas nessa troca também serão apagadas.`))return;
- const swaps=db.swaps.filter(s=>s.sid!==last.sid),hastes=db.hastes.filter(h=>h.createdIn!==last.sid);
- const before=new Set(hSimulate(db.swaps).errors),novos=hSimulate(swaps,hastes).errors.filter(e=>!before.has(e));
- if(novos.length){alert('Não é possível desfazer: há trocas posteriores de outras máquinas que dependem desta. '+novos[0]);return}
- db.swaps=swaps;db.hastes=hastes;persist();renderHastes();$('hMsg').textContent=`Troca de ${formatDate(last.date)} da ${rig} desfeita.`}
-// ---------- histórico ----------
+ if(date<st.startDate)return fail(`A data não pode ser anterior à entrada da haste nesta máquina (${formatDate(st.startDate)}).`);
+ const checks=[[rig,hOut]];if(move)checks.push([AC.dest,Number(numVal('aHoursIn'))]);
+ for(const [r,v] of checks){const ld=hLastDate(r);if(ld&&date<ld)return fail(`A ${r} já tem lançamento em ${formatDate(ld)}. Lance em ordem de data.`);const lh=sim.lastHours[r];if(lh!==undefined&&v<lh)return fail(`O horímetro (${hHoras(v)}) é menor que o último da ${r} (${hHoras(lh)}).`)}
+ const base={eid:uid(),seq:hNextSeq(),hid:AC.hid,date};
+ const ev=move?{...base,type:'move',from:rig,to:AC.dest,hoursOut:hOut,hoursIn:Number(numVal('aHoursIn'))}:{...base,type:'end',rig,hours:hOut,kind:AC.kind,cause:AC.cause,bench:$('aBench').value.trim().toUpperCase(),operator:AC.oper};
+ const novos=hNewErrors([...db.he,ev]);if(novos.length)return fail(novos[0]);
+ db.he.push(ev);persist();
+ const msg=move?`Haste ${hCode(h)} mudou da ${rig} para a ${AC.dest} (posição ${(hSim().order[AC.dest]||[]).indexOf(AC.hid)+1}).`:`Haste ${hCode(h)}: ${AC.kind==='perda'?'perda':'fim'} registrado em ${formatDate(date)} (${AC.cause}).`;
+ hShowMain();$('hMsg').textContent=msg;window.scrollTo({top:0});
+}
+function aUndo(){
+ const le=db.he.filter(e=>e.hid===AC.hid).sort((a,b)=>b.seq-a.seq)[0];if(!le)return;
+ const rigs=[le.rig,le.from,le.to].filter(Boolean);
+ if(db.he.some(x=>x.seq>le.seq&&[x.rig,x.from,x.to].some(r=>rigs.includes(r))))return alert('Só é possível desfazer o último lançamento da máquina. Desfaça antes os lançamentos mais recentes.');
+ if(!confirm(le.type==='in'?'Desfazer a entrada? A haste será apagada do cadastro.':'Desfazer este lançamento? A haste volta para a situação anterior.'))return;
+ const he=db.he.filter(x=>x!==le),hs=le.type==='in'?db.hs.filter(x=>x.hid!==AC.hid):db.hs;
+ const novos=hNewErrors(he,hs);if(novos.length)return alert('Não é possível desfazer: '+novos[0]);
+ db.he=he;db.hs=hs;persist();
+ if(le.type==='in'){hShowMain();$('hMsg').textContent='Entrada desfeita e haste removida do cadastro.'}else{AC.kind='';AC.dest='';AC.cause='';aRefresh(false);$('aMsg').textContent='Lançamento desfeito.';$('aMsg').className='message ok'}
+}
+// ---------- Histórico ----------
 function hRenderHist(){
  const q=$('hSearch').value.replace(/\s/g,'').toUpperCase();
  $('hFilter').innerHTML=['Todas','Utilizando','Fim','Perda'].map(f=>`<button type="button" class="choice${HH.filter===f?' on':''}" data-act="filter" data-v="${f}" style="padding:14px 20px;font-size:24px">${f}</button>`).join('');
  const list=hInfos().filter(i=>(HH.filter==='Todas'||i.status===HH.filter)&&(!q||i.code.toUpperCase().includes(q))).sort((a,b)=>b.entry.localeCompare(a.entry)||b.code.localeCompare(a.code,undefined,{numeric:true}));
  $('hList').innerHTML=list.length?list.map(i=>{
   const tag=`<span class="status-tag ${i.status==='Fim'?'hfim':i.status==='Perda'?'hperda':'hok'}">${i.status}</span>`,open=HH.open.has(i.h.hid);
-  const where=i.inRig?`${hEsc(i.inRig)} · posição ${i.pos}`:i.status==='Utilizando'?'disponível (fora de máquina)':'';
-  const det=open?`<div class="hdet"><b>Marca:</b> ${hEsc(H_NOMEMARCA[i.h.brand])} · <b>Modelo:</b> ${hEsc(i.h.model||'—')}${i.h.lot?` · <b>Lote:</b> ${hEsc(i.h.lot)}`:''}<br><b>Entrada:</b> ${formatDate(i.entry)}${i.exit?` · <b>Saída:</b> ${formatDate(i.exit)}`:''}<br><b>Metragem total:</b> ${hNum(i.total,2)} m<br><b>Horímetro:</b> entrada ${hHoras(i.hEntry)||'—'}${i.hExit!==null?` · saída ${hHoras(i.hExit)}`:''}${i.hFinal!==null?` · usado ${hHoras(i.hFinal)} h`:''}${i.status!=='Utilizando'?`<br><b>Causa:</b> ${hEsc(i.cause)} · <b>Bancada:</b> ${hEsc(i.bench||'—')} · <b>Operador:</b> ${hEsc(i.operator||'—')}`:''}${i.obs?`<br><b>Obs.:</b> ${hEsc(i.obs)}`:''}<br><b>Passagens:</b><br>${i.sts.map(s=>{const ps=s.positions.map(p=>p.pos).filter((p,k,a)=>k===0||p!==a[k-1]);return `${hEsc(s.rig)} · posição ${ps.join('º → ')}º · ${hFmtDM(s.startDate)} a ${s.endDate?hFmtDM(s.endDate):'agora'} · ${hNum(s.meters,2)} m${s.hours!==null?` · ${hHoras(s.hours)} h`:''}`}).join('<br>')}</div>`:'';
+  const where=i.inRig?`${hEsc(i.inRig)} · posição ${i.pos}`:'';
+  const det=open?`<div class="hdet"><b>Marca:</b> ${hEsc(H_NOMEMARCA[i.h.brand])} · <b>Modelo:</b> ${hEsc(i.h.model||'—')}${i.h.lot?` · <b>Lote:</b> ${hEsc(i.h.lot)}`:''}<br><b>Entrada:</b> ${formatDate(i.entry)}${i.exit?` · <b>Saída:</b> ${formatDate(i.exit)}`:''}<br><b>Metragem total:</b> ${hNum(i.total,2)} m<br><b>Horímetro:</b> entrada ${hHoras(i.hEntry)||'—'}${i.hExit!==null?` · saída ${hHoras(i.hExit)}`:''}${i.hFinal!==null?` · usado ${hHoras(i.hFinal)} h`:''}${i.status!=='Utilizando'?`<br><b>Causa:</b> ${hEsc(i.cause)} · <b>Bancada:</b> ${hEsc(i.bench||'—')} · <b>Operador:</b> ${hEsc(i.operator||'—')}`:''}<br><b>Passagens:</b><br>${i.sts.map(s=>`${hEsc(s.rig)} · posição ${s.startPos}º${s.endDate?` → ${s.endPos}º`:i.open===s?` → ${i.pos}º (atual)`:''} · ${hFmtDM(s.startDate)} a ${s.endDate?hFmtDM(s.endDate):'agora'} · ${hNum(s.meters,2)} m${s.hours!==null?` · ${hHoras(s.hours)} h`:''}${s.end==='move'?' · mudou de máquina':''}`).join('<br>')}</div>`:'';
   return `<div class="hitem"><div class="hrow"><div><div class="code">${hEsc(i.code)}</div><div class="meta">${hEsc(H_NOMEMARCA[i.h.brand])} · ${hNum(i.total,2)} m${where?' · '+where:''}</div></div><div>${tag} <button type="button" class="edit-btn" data-act="det" data-id="${hEsc(i.h.hid)}">${open?'Fechar':'Detalhes'}</button></div></div>${det}</div>`}).join(''):'<p class="note">Nenhuma haste encontrada.</p>';
 }
-// ---------- CSV ----------
 function hExportCsv(){
  const infos=hInfos().sort((a,b)=>a.entry.localeCompare(b.entry)||a.code.localeCompare(b.code,undefined,{numeric:true}));
  if(!infos.length){alert('Nenhuma haste cadastrada para exportar.');return}
@@ -785,31 +797,31 @@ function hExportCsv(){
  download('controle-hastes.csv','\ufeff'+[head,...rows].map(r=>r.map(cell).join(';')).join('\r\n'),'text/csv;charset=utf-8');
 }
 // ---------- eventos ----------
-$('hastes').addEventListener('click',e=>{
- const el=e.target.closest('[data-act]');if(!el)return;const a=el.dataset.act,v=el.dataset.v,id=el.dataset.id;
- if(a==='swap')return hwOpen(el.dataset.rig);
- if(a==='undo')return hUndo(el.dataset.rig);
- if(a==='goHist'){hShow('hHist');HH.open=new Set();hRenderHist();return window.scrollTo({top:0})}
- if(a==='histBack'||a==='wizBack'){hShow('hMain');renderHastes();return window.scrollTo({top:0})}
- if(a==='csv')return hExportCsv();
- if(a==='filter'){HH.filter=v;return hRenderHist()}
- if(a==='det'){HH.open.has(id)?HH.open.delete(id):HH.open.add(id);return hRenderHist()}
- if(a==='pick'){const i=Number(el.dataset.i);if(HW.pick===null)HW.pick=i;else{const o=hwOrder(),t=o[HW.pick];o[HW.pick]=o[i];o[i]=t;HW.pick=null}return hwRefresh(false)}
- if(a==='rig'){if(HW.rig!==v){Object.assign(HW,{rig:v,leave:[],out:{},oper:'',avail:[],qty:0,newIds:[],order:null,pick:null,fewer:false})}return hwRefresh(true)}
- if(a==='leave'){if(HW.leave.includes(id)){HW.leave=HW.leave.filter(x=>x!==id);delete HW.out[id]}else HW.leave.push(id);HW.order=null;return hwRefresh(true)}
- if(a==='outcome'){HW.out[id]={outcome:v,cause:''};return hwRefresh(true)}
- if(a==='cause'){HW.out[id].cause=v;return hwRefresh(true)}
- if(a==='oper'){HW.oper=v;return hwRefresh(true)}
- if(a==='avail'){HW.avail.includes(id)?HW.avail=HW.avail.filter(x=>x!==id):HW.avail.push(id);HW.order=null;return hwRefresh(false)}
- if(a==='brand'){HW.brand=v;HW.order=null;return hwRefresh(false)}
- if(a==='qty'){HW.qty=Math.max(0,Math.min(4,HW.qty+Number(el.dataset.d)));HW.order=null;return hwRefresh(false)}
-});
-maskInput($('wHours'),1,7);
-$('wHours').addEventListener('input',()=>hwRefresh(false));
-['wBench','wObs','wModel','wLot','wMmaa','wLetter','wFirst'].forEach(i=>$(i).addEventListener('input',()=>{if(i==='wLetter')$(i).value=$(i).value.toUpperCase();HW.order=null;hwRefresh(false)}));
-$('wFewer').addEventListener('change',()=>{HW.fewer=$('wFewer').checked;hwRefresh(true)});
-$('wDate').addEventListener('click',()=>openCalendar(HW.date,iso=>{HW.date=iso;$('wDate').dataset.iso=iso;$('wDate').value=formatDate(iso);hwRefresh(true)}));
-$('wSave').addEventListener('click',hwSave);
+$('hnova').addEventListener('click',e=>{const el=e.target.closest('[data-act]');if(!el)return;const a=el.dataset.act,v=el.dataset.v;
+ if(a==='hnbrand'){HN.brand=v;$('hnMsg').textContent='';return hnRefresh(true)}
+ if(a==='hnrig'){HN.rig=v;return hnRefresh(true)}});
+$('hastes').addEventListener('click',e=>{const el=e.target.closest('[data-act]');if(!el)return;const a=el.dataset.act,v=el.dataset.v;
+ if(a==='open')return aOpen(el.dataset.id);
+ if(a==='aBack'){hShowMain();return window.scrollTo({top:0})}
+ if(a==='akind'){AC.kind=v;AC.dest='';AC.cause='';return aRefresh(true)}
+ if(a==='adest'){AC.dest=v;return aRefresh(true)}
+ if(a==='acause'){AC.cause=v;return aRefresh(true)}
+ if(a==='aoper'){AC.oper=v;return aRefresh(true)}
+ if(a==='aUndo')return aUndo()});
+$('hhist').addEventListener('click',e=>{const el=e.target.closest('[data-act]');if(!el)return;const a=el.dataset.act;
+ if(a==='filter'){HH.filter=el.dataset.v;return hRenderHist()}
+ if(a==='det'){const id=el.dataset.id;HH.open.has(id)?HH.open.delete(id):HH.open.add(id);return hRenderHist()}
+ if(a==='csv')return hExportCsv()});
+['hnHours','aHoursOut','aHoursIn'].forEach(i=>maskInput($(i),1,7));
+$('hnHours').addEventListener('input',()=>hnRefresh(false));
+$('hnId').addEventListener('input',()=>{HN.idEdited=true;$('hnId').value=$('hnId').value.toUpperCase();hnRefresh(false)});
+['hnModel','hnLot'].forEach(i=>$(i).addEventListener('input',()=>hnRefresh(false)));
+$('hnDate').addEventListener('click',()=>openCalendar(HN.date,iso=>{HN.date=iso;$('hnDate').dataset.iso=iso;$('hnDate').value=formatDate(iso);hnRefresh(true)}));
+$('hnSave').addEventListener('click',hnSave);
+['aHoursOut','aHoursIn'].forEach(i=>$(i).addEventListener('input',()=>aRefresh(false)));
+$('aBench').addEventListener('input',()=>{$('aBench').value=$('aBench').value.toUpperCase();aRefresh(false)});
+$('aDate').addEventListener('click',()=>openCalendar(AC.date,iso=>{AC.date=iso;$('aDate').dataset.iso=iso;$('aDate').value=formatDate(iso);aRefresh(true)}));
+$('aSave').addEventListener('click',aSave);
 $('hSearch').addEventListener('input',hRenderHist);
 fillListSelects();updateBackupInfo();
 updatePreview();refreshSelect();updateConditionFields();updateUseSteps(false);updateNewSteps(false);
