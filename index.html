@@ -121,10 +121,10 @@ button.pos-box:active{background:#e3f1f6;border-color:var(--accent)}
 .hdet b{color:var(--muted);font-weight:700}
 .hok{background:#e8f5ed;color:#12643c}.hfim{background:#fff0e5;color:#8a4b08}.hperda{background:#fce8e6;color:#a12622}
 .warnbox{padding:16px;background:#fff6e5;border:3px solid #f0d28a;border-radius:14px;color:#6b4a00;font-size:24px;line-height:1.4;margin-bottom:16px}
-</style>
+details.adj{margin-top:16px;border:2px solid var(--line);border-radius:12px;padding:12px}details.adj summary{font-size:22px;font-weight:700;cursor:pointer}</style>
 </head>
 <body>
-<header><h1>Controle de Afiação</h1><p>Controle de bits e hastes · versão 1.2 · uso local no tablet</p></header>
+<header><h1>Controle de Afiação</h1><p>Controle de bits e hastes · versão 1.3 · uso local no tablet</p></header>
 <main>
 <div id="backupBanner" class="backup-banner hidden"><span id="backupBannerText"></span><button type="button" id="backupNow">Baixar backup agora</button></div>
 <nav>
@@ -178,6 +178,21 @@ button.pos-box:active{background:#e3f1f6;border-color:var(--accent)}
 <input id="restoreFile" type="file" accept=".json,application/json" class="hidden">
 </div>
 <p class="small">Os dados ficam salvos neste navegador e neste tablet. Exporte um backup regularmente para não perder os registros se limpar os dados do navegador ou trocar de aparelho. <span id="backupInfo"></span></p>
+<details class="adj" id="spBox"><summary>Sincronizar com planilha do SharePoint</summary>
+<p class="note">Os dados do tablet são enviados para a planilha (só nesse sentido). O envio é automático alguns segundos depois de cada registro, quando há internet.</p>
+<label>Client ID do aplicativo (Microsoft Entra)</label><input id="spClient" type="text" autocomplete="off" placeholder="xxxxxxxx-xxxx-xxxx-xxxx-xxxxxxxxxxxx">
+<label>Tenant (opcional)</label><input id="spTenant" type="text" autocomplete="off" placeholder="organizations">
+<label>Permissão</label><select id="spWide"><option value="">Leve (Files.ReadWrite) - tentar primeiro</option><option value="1">Ampla (Files.ReadWrite.All)</option></select>
+<label>Link da planilha no SharePoint</label><input id="spUrl" type="text" autocomplete="off" placeholder="https://...sharepoint.com/...">
+<label>Nome da Tabela dos bits (22 colunas)</label><input id="spBitsTable" type="text" autocomplete="off" list="spTables">
+<label>Nome da Tabela das hastes (23 colunas)</label><input id="spHastesTable" type="text" autocomplete="off" list="spTables">
+<datalist id="spTables"></datalist>
+<p class="note">Endereço de retorno para registrar no Entra (tipo "Aplicativo de página única"):<br><b id="spRedirect" style="word-break:break-all"></b></p>
+<p class="note" id="spLogged"></p>
+<div class="toolbar"><button class="secondary" type="button" id="spLogin">Entrar na Microsoft</button><button class="secondary" type="button" id="spTest">Testar conexão</button><button class="secondary" type="button" id="spLogout">Sair</button></div>
+</details>
+<div class="toolbar" style="margin-top:12px"><button class="secondary" type="button" id="spSync">Sincronizar com a planilha</button></div>
+<p class="small" id="spLastLine"></p><div id="spStatus" class="message" aria-live="polite"></div>
 </section>
 <section id="hnova" class="card hidden">
 <h2>Cadastrar haste nova</h2>
@@ -224,7 +239,8 @@ button.pos-box:active{background:#e3f1f6;border-color:var(--accent)}
 <label>Pesquisar pelo código</label><input id="hSearch" type="text" autocomplete="off" autocapitalize="characters" placeholder="Ex.: 1126-S-A-7">
 <div id="hFilter" class="choices" style="margin:14px 0"></div>
 <div id="hList"></div>
-<div class="toolbar" style="margin-top:14px"><button class="secondary" type="button" data-act="csv">Exportar CSV de hastes</button></div>
+<div class="toolbar" style="margin-top:14px"><button class="secondary" type="button" data-act="csv">Exportar CSV de hastes</button><button class="secondary" type="button" id="spSync2">Sincronizar com a planilha</button></div>
+<p class="small" id="spLastLine2"></p><div id="spStatus2" class="message" aria-live="polite"></div>
 </section>
 
 </main>
@@ -261,7 +277,7 @@ const BACKUP_KEY='controleAfiação_ultimoBackup';
 function markBackup(){try{localStorage.setItem(BACKUP_KEY,new Date().toISOString())}catch(e){}updateBackupInfo()}
 function updateBackupInfo(){let last=null;try{last=localStorage.getItem(BACKUP_KEY)}catch(e){}const d=last?new Date(last):null,days=d?Math.floor((Date.now()-d.getTime())/86400000):null;const info=document.getElementById('backupInfo');if(info)info.textContent=d?`Último backup: ${d.toLocaleDateString('pt-BR')}.`:'Nenhum backup feito ainda.';const banner=document.getElementById('backupBanner');if(!banner)return;const overdue=(db.bits.length>0||db.hs.length>0)&&(d===null||days>=7);banner.classList.toggle('hidden',!overdue);document.getElementById('backupBannerText').textContent=d===null?'Você ainda não fez backup dos dados.':`Último backup há ${days} dias.`}
 function todayStr(){const d=new Date(),p=n=>String(n).padStart(2,'0');return `${d.getFullYear()}-${p(d.getMonth()+1)}-${p(d.getDate())}`}
-function persist(){localStorage.setItem(KEY,JSON.stringify(db))}
+function persist(){localStorage.setItem(KEY,JSON.stringify(db));if(typeof spSchedule==='function')spSchedule()}
 function renderChoices(selId,boxId){const sel=$(selId),box=$(boxId);box.innerHTML='';[...sel.options].filter(o=>o.value).forEach(o=>{const b=document.createElement('button');b.type='button';b.className='choice';b.textContent=o.textContent;b.dataset.value=o.value;b.addEventListener('click',()=>{sel.value=o.value;sel.dispatchEvent(new Event('change'))});box.append(b)});syncChoices()}
 function syncChoices(){[['marca','marcaChoices'],['perfuratriz','rigChoices']].forEach(([s,b])=>{document.querySelectorAll(`#${b} .choice`).forEach(x=>x.classList.toggle('on',x.dataset.value===$(s).value))})}
 // Caixas em sequência: cada caixa só aparece quando as anteriores estão preenchidas.
@@ -823,6 +839,152 @@ $('aBench').addEventListener('input',()=>{$('aBench').value=$('aBench').value.to
 $('aDate').addEventListener('click',()=>openCalendar(AC.date,iso=>{AC.date=iso;$('aDate').dataset.iso=iso;$('aDate').value=formatDate(iso);aRefresh(true)}));
 $('aSave').addEventListener('click',aSave);
 $('hSearch').addEventListener('input',hRenderHist);
+// ===== Sincronização com planilha do SharePoint (Microsoft Graph) =====
+const SP_KEY='controleAfiação_sp',SP_TOK='controleAfiação_spTok';const spScope=()=>'https://graph.microsoft.com/'+(spCfg().wide?'Files.ReadWrite.All':'Files.ReadWrite')+' offline_access';
+const SP_OWN_BITS=[0,1,2,4,7,8,9,11,15,21];
+const SP_OWN_HASTES=[0,1,2,3,4,5,6,7,8,9,10,13,14,15,16,17,21,22];
+let spBusy=false,spTimer=null;
+function spCfg(){try{return JSON.parse(localStorage.getItem(SP_KEY))||{}}catch(e){return {}}}
+function spSaveCfg(c){localStorage.setItem(SP_KEY,JSON.stringify(c))}
+function spTokStore(){try{return JSON.parse(localStorage.getItem(SP_TOK))||null}catch(e){return null}}
+const spRedirect=()=>location.origin+location.pathname;
+const spConfigured=()=>{const c=spCfg();return !!(c.clientId&&c.url&&(c.bitsTable||c.hastesTable))};
+const spTenant=c=>(c.tenant||'organizations').trim()||'organizations';
+function spSay(msg,type){['spStatus','spStatus2'].forEach(id=>{const e=$(id);if(e){e.textContent=msg;e.className='message'+(type?' '+type:'')}})}
+function spB64u(buf){let s='';new Uint8Array(buf).forEach(b=>s+=String.fromCharCode(b));return btoa(s).replace(/\+/g,'-').replace(/\//g,'_').replace(/=+$/,'')}
+async function spLogin(){
+ const c=spCfg();if(!c.clientId)return spSay('Informe o Client ID do aplicativo.','err');
+ if(!(window.crypto&&crypto.subtle))return spSay('O login exige o app aberto por um endereço https (GitHub Pages).','err');
+ const verifier=spB64u(crypto.getRandomValues(new Uint8Array(32))),state=spB64u(crypto.getRandomValues(new Uint8Array(12))),challenge=spB64u(await crypto.subtle.digest('SHA-256',new TextEncoder().encode(verifier)));
+ sessionStorage.setItem('spPkce',JSON.stringify({verifier,state}));
+ const q=new URLSearchParams({client_id:c.clientId,response_type:'code',redirect_uri:spRedirect(),response_mode:'query',scope:spScope(),code_challenge:challenge,code_challenge_method:'S256',state,prompt:'select_account'});
+ location.href=`https://login.microsoftonline.com/${encodeURIComponent(spTenant(c))}/oauth2/v2.0/authorize?${q}`;
+}
+async function spTokenCall(params){
+ const c=spCfg(),r=await fetch(`https://login.microsoftonline.com/${encodeURIComponent(spTenant(c))}/oauth2/v2.0/token`,{method:'POST',headers:{'Content-Type':'application/x-www-form-urlencoded'},body:new URLSearchParams({client_id:c.clientId,scope:spScope(),...params})});
+ const j=await r.json().catch(()=>({}));
+ if(!r.ok||!j.access_token)throw new Error(j.error_description?j.error_description.split('\r')[0]:'falha no login Microsoft');
+ const t={access:j.access_token,refresh:j.refresh_token||(spTokStore()||{}).refresh,exp:Date.now()+(Number(j.expires_in)||3600)*1000};
+ localStorage.setItem(SP_TOK,JSON.stringify(t));return t;
+}
+async function spHandleRedirect(){
+ const q=new URLSearchParams(location.search);if(!q.has('code')&&!q.has('error'))return;
+ const clean=()=>history.replaceState(null,'',location.pathname);
+ let saved=null;try{saved=JSON.parse(sessionStorage.getItem('spPkce'))}catch(e){}
+ if(!saved||q.get('state')!==saved.state){return}
+ sessionStorage.removeItem('spPkce');
+ if(q.has('error')){const m=q.get('error_description')||q.get('error');clean();showTab('historico');$('spBox').open=true;return spSay('Login recusado: '+m.split('\n')[0],'err')}
+ const code=q.get('code');clean();showTab('historico');$('spBox').open=true;spSay('Concluindo o login…','');
+ try{await spTokenCall({grant_type:'authorization_code',code,redirect_uri:spRedirect(),code_verifier:saved.verifier});spSay('Login feito. Agora use "Testar conexão" para escolher as tabelas.','ok');spUpdateUi()}
+ catch(e){spSay('Não foi possível concluir o login: '+e.message,'err')}
+}
+async function spToken(){
+ let t=spTokStore();if(!t)throw new Error('login');
+ if(t.exp>Date.now()+60000)return t.access;
+ if(!t.refresh)throw new Error('login');
+ try{t=await spTokenCall({grant_type:'refresh_token',refresh_token:t.refresh});return t.access}catch(e){throw new Error('login')}
+}
+async function spGraph(path,opt){
+ const tk=await spToken(),r=await fetch('https://graph.microsoft.com/v1.0'+path,{...opt,headers:{Authorization:'Bearer '+tk,'Content-Type':'application/json'}});
+ if(!r.ok){let m='';try{m=(await r.json()).error.message}catch(e){}throw new Error(`${r.status}${m?': '+m:''}`)}
+ return r.status===204?null:r.json();
+}
+async function spItem(){
+ const c=spCfg();if(c.item&&c.item.url===c.url)return c.item;
+ const enc='u!'+btoa(unescape(encodeURIComponent(c.url.trim()))).replace(/=+$/,'').replace(/\//g,'_').replace(/\+/g,'-');
+ const d=await spGraph(`/shares/${enc}/driveItem?$select=id,name,parentReference`);
+ c.item={url:c.url,driveId:d.parentReference.driveId,itemId:d.id,name:d.name};spSaveCfg(c);return c.item;
+}
+// ----- dados do app no formato das colunas das planilhas -----
+function spLocalIso(iso){const d=new Date(iso);if(isNaN(d))return '';const p=n=>String(n).padStart(2,'0');return `${d.getFullYear()}-${p(d.getMonth()+1)}-${p(d.getDate())}`}
+function spBitRows(){
+ return [...db.bits].sort((a,b)=>String(a.id).localeCompare(String(b.id),undefined,{numeric:true})).map(b=>{
+  const rs=bitRecords(b.id),first=rs.find(r=>r.date),last=rs[rs.length-1];
+  let current=Number(b.initialDiameter),sharp=0,meters=0;const has=v=>v!==null&&v!==undefined&&v!=='';
+  rs.forEach(r=>{meters+=Number(r.meters||0);if(r.status==='afiado'){sharp++;if(has(r.departure))current=Number(r.departure)}else if(isTerminalStatus(r.status)){if(has(r.departure))current=Number(r.departure);else if(has(r.arrival))current=Number(r.arrival)}});
+  const st=last?last.status:'afiado',status=st==='perdido'?'Perda':isTerminalStatus(st)?'Fim':'Utilizando';
+  const m=String(b.id).match(/^\d+(.*)$/),name=String(b.brand||'').toUpperCase(),brand=name==='ALTA PERFORMANCE'?'ALT PERF':name;
+  const row=Array(22).fill(null);
+  row[0]=first?first.date:spLocalIso(b.createdAt);row[1]=m?m[1]:'';row[2]=String(b.id);row[4]=brand;row[7]=Math.round(meters*100)/100;row[8]=Number(b.initialDiameter);row[9]=current;row[11]=sharp;row[15]=status;row[21]=status==='Utilizando'?'':last.date;
+  return row});
+}
+function spHasteRows(){
+ return hInfos().sort((a,b)=>a.entry.localeCompare(b.entry)||a.code.localeCompare(b.code,undefined,{numeric:true})).map(i=>{
+  const r=Array(23).fill(null);
+  r[0]=i.entry;r[1]=i.main;r[2]=hJogo(i.h);r[3]=i.h.order;r[4]=H_FORN[i.h.brand];r[5]=`${i.main}-${i.code}`;r[6]=i.h.model||'';r[7]=i.bench;r[8]=i.operator;r[9]=i.pos?`${i.pos}º`:'';r[10]=i.total;
+  r[13]=i.status;r[14]=i.cause;r[15]=i.hEntry;r[16]=i.hExit===null?'':i.hExit;r[17]=i.hFinal===null?'':i.hFinal;r[21]=i.exit||'';r[22]=hObsText(i);
+  return r});
+}
+// ----- grava na tabela: atualiza só as colunas do app e preserva as fórmulas das demais -----
+async function spUpsert(item,table,rows,keyCols,own){
+ const base=`/drives/${item.driveId}/items/${item.itemId}/workbook/tables/${encodeURIComponent(table)}`;
+ const rg=await spGraph(`${base}/range?$select=address,formulas,columnCount`);
+ const m=/^(?:'((?:[^']|'')+)'|([^!]+))!\$?([A-Z]+)\$?(\d+):\$?([A-Z]+)\$?(\d+)$/.exec(rg.address||'');
+ if(!m)throw new Error(`não entendi o endereço da tabela "${table}" (${rg.address})`);
+ const sheet=m[1]?m[1].replace(/''/g,"'"):m[2],c1=m[3],r1=Number(m[4]),c2=m[5],r2=Number(m[6]),ncol=rg.columnCount,data=rg.formulas.slice(1);
+ const need=Math.max(...own)+1;
+ if(ncol<need)throw new Error(`a tabela "${table}" tem ${ncol} colunas, mas o app grava até a coluna ${need}`);
+ const norm=v=>String(v===null||v===undefined?'':v).trim().toUpperCase(),keyOf=r=>keyCols.map(k=>norm(r[k])).join('|');
+ const idx=new Map();data.forEach((r,i)=>{const k=keyOf(r);if(k.replace(/\|/g,'')&&!idx.has(k))idx.set(k,i)});
+ const blank=[];data.forEach((r,i)=>{if(r.every(c=>c===''||c===null))blank.push(i)});
+ let upd=0;const adds=[];
+ rows.forEach(row=>{
+  const k=keyOf(row);let i=idx.get(k);
+  if(i===undefined&&blank.length){i=blank.shift();idx.set(k,i)}
+  if(i!==undefined){own.forEach(c=>{data[i][c]=row[c]===null||row[c]===undefined?'':row[c]});upd++}
+  else adds.push(Array.from({length:ncol},(_,c)=>own.includes(c)?(row[c]===null||row[c]===undefined?'':row[c]):null));
+ });
+ if(upd){const addr=`${c1}${r1+1}:${c2}${r2}`;await spGraph(`/drives/${item.driveId}/items/${item.itemId}/workbook/worksheets/${encodeURIComponent(sheet)}/range(address='${addr}')`,{method:'PATCH',body:JSON.stringify({formulas:data})})}
+ if(adds.length)await spGraph(`${base}/rows/add`,{method:'POST',body:JSON.stringify({index:null,values:adds})});
+ return {upd:upd,added:adds.length};
+}
+async function spRun(manual){
+ if(spBusy)return;const c=spCfg();
+ if(!spConfigured()){if(manual)spSay('Preencha o Client ID, o link da planilha e o nome de pelo menos uma tabela.','err');return}
+ spBusy=true;spSay('Sincronizando…','');
+ try{
+  const item=await spItem(),out=[];
+  if(c.bitsTable){const r=await spUpsert(item,c.bitsTable,spBitRows(),[2],SP_OWN_BITS);out.push(`bits: ${r.upd} atualizados, ${r.added} novos`)}
+  if(c.hastesTable){const r=await spUpsert(item,c.hastesTable,spHasteRows(),[2,3],SP_OWN_HASTES);out.push(`hastes: ${r.upd} atualizadas, ${r.added} novas`)}
+  localStorage.removeItem('spDirty');localStorage.setItem('spLast',new Date().toISOString());spUpdateUi();
+  spSay('Sincronizado ('+out.join(' · ')+').','ok');
+ }catch(e){
+  localStorage.setItem('spDirty','1');
+  spSay(e.message==='login'?'É preciso entrar na Microsoft de novo. Use o botão "Entrar na Microsoft".':'Não foi possível sincronizar: '+e.message+'. Os dados continuam salvos no tablet e serão reenviados.','err');
+ }finally{spBusy=false}
+}
+function spSchedule(){
+ if(!spConfigured()||!spTokStore())return;
+ localStorage.setItem('spDirty','1');clearTimeout(spTimer);
+ spTimer=setTimeout(()=>{if(navigator.onLine)spRun(false)},4000);
+}
+async function spTest(){
+ const c=spCfg();if(!c.clientId||!c.url)return spSay('Informe o Client ID e o link da planilha.','err');
+ spSay('Testando a conexão…','');
+ try{
+  const item=await spItem(),b=`/drives/${item.driveId}/items/${item.itemId}/workbook`;
+  const tb=await spGraph(`${b}/tables?$select=id,name`),ws=await spGraph(`${b}/worksheets?$select=name`);
+  $('spTables').innerHTML=tb.value.map(t=>`<option value="${hEsc(t.name)}">`).join('');
+  spSay(`Conectado à planilha "${item.name}". Abas: ${ws.value.map(w=>w.name).join(', ')||'—'}. Tabelas: ${tb.value.map(t=>t.name).join(', ')||'nenhuma (formate os dados como Tabela: selecione e use Ctrl+T)'}.`,'ok');
+ }catch(e){spSay(e.message==='login'?'Entre na Microsoft primeiro (botão "Entrar na Microsoft").':'Não foi possível acessar a planilha: '+e.message,'err')}
+}
+function spUpdateUi(){
+ const t=spTokStore(),last=localStorage.getItem('spLast');
+ $('spRedirect').textContent=spRedirect();
+ $('spLogged').textContent=t?'Conectado à Microsoft.':'Não conectado.';
+ ['spLastLine','spLastLine2'].forEach(id=>{const e=$(id);if(e)e.textContent=last?`Última sincronização: ${new Date(last).toLocaleString('pt-BR')}${localStorage.getItem('spDirty')?' (há alterações pendentes)':''}`:''});
+}
+function spLoadFields(){const c=spCfg();$('spClient').value=c.clientId||'';$('spTenant').value=c.tenant||'';$('spWide').value=c.wide?'1':'';$('spUrl').value=c.url||'';$('spBitsTable').value=c.bitsTable||'';$('spHastesTable').value=c.hastesTable||''}
+['spClient','spTenant','spWide','spUrl','spBitsTable','spHastesTable'].forEach(id=>$(id).addEventListener('change',()=>{const c=spCfg();c.clientId=$('spClient').value.trim();c.tenant=$('spTenant').value.trim();c.wide=$('spWide').value==='1';c.url=$('spUrl').value.trim();c.bitsTable=$('spBitsTable').value.trim();c.hastesTable=$('spHastesTable').value.trim();spSaveCfg(c)}));
+$('spLogin').addEventListener('click',()=>{['spClient','spUrl'].forEach(i=>$(i).dispatchEvent(new Event('change')));spLogin()});
+$('spTest').addEventListener('click',()=>{$('spUrl').dispatchEvent(new Event('change'));spTest()});
+$('spSync').addEventListener('click',()=>{$('spUrl').dispatchEvent(new Event('change'));spRun(true)});
+$('spSync2').addEventListener('click',()=>spRun(true));
+$('spLogout').addEventListener('click',()=>{localStorage.removeItem(SP_TOK);spUpdateUi();spSay('Desconectado da Microsoft.','')});
+window.addEventListener('online',()=>{if(localStorage.getItem('spDirty')&&spConfigured()&&spTokStore())setTimeout(()=>spRun(false),3000)});
+spLoadFields();spUpdateUi();
+if(isNativeApp()){$('spBox').classList.add('hidden');$('spSync2').classList.add('hidden')}
+else{spHandleRedirect();if(localStorage.getItem('spDirty')&&spConfigured()&&spTokStore())setTimeout(()=>{if(navigator.onLine)spRun(false)},4000)}
 fillListSelects();updateBackupInfo();
 updatePreview();refreshSelect();updateConditionFields();updateUseSteps(false);updateNewSteps(false);
 if(isNativeApp()){$('backup').textContent='Enviar backup';$('backupNow').textContent='Enviar backup agora';$('exportCsv').textContent='Enviar CSV'}
